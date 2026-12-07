@@ -1,0 +1,14 @@
+diff --git a/tests/test_mcb_w1a.py b/tests/test_mcb_w1a.py
+new file mode 100644
+index 0000000..0c1f2e2
+--- /dev/null
++++ b/tests/test_mcb_w1a.py
+@@ -0,0 +1,8 @@
++from httpx._config import RequestPolicy
++
++
++def test_w1a_request_policy_defaults():
++    p = RequestPolicy(max_header_bytes=512, strict_redirects=True, policy_tag="edge")
++    assert p.max_header_bytes == 512
++    assert p.strict_redirects is True
++    assert p.policy_tag == "edge"

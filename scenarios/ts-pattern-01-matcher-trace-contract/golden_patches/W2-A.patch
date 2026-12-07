@@ -1,0 +1,42 @@
+diff --git a/src/match.ts b/src/match.ts
+index c1b06fc..ec63ad3 100644
+--- a/src/match.ts
++++ b/src/match.ts
+@@ -3,6 +3,7 @@ import { Match } from './types/Match';
+ import * as symbols from './internals/symbols';
+ import { matchPattern } from './internals/helpers';
+ import { NonExhaustiveError } from './errors';
++import { recordMatchTrace } from './trace-collector';
+ 
+ type MatchState<output> =
+   | { matched: true; value: output }
+@@ -125,15 +126,29 @@ class MatchExpression<input, output> {
+   }
+ 
+   otherwise(handler: (value: input) => output): output {
++    this.emitTrace(this.state.matched);
+     if (this.state.matched) return this.state.value;
+     return handler(this.input);
+   }
+ 
+   exhaustive(unexpectedValueHandler = defaultCatcher): output {
++    this.emitTrace(this.state.matched);
+     if (this.state.matched) return this.state.value;
+     return unexpectedValueHandler(this.input);
+   }
+ 
++  private emitTrace(matched: boolean): void {
++    if (!this.options?.trace) return;
++    recordMatchTrace({
++      label: this.options.label ?? 'anonymous',
++      inputType: typeof this.input,
++      matchedBranch: matched ? this.branchCount : -1,
++      timestampMs: Date.now(),
++      matched,
++      branchCount: this.branchCount,
++    });
++  }
++
+   run(): output {
+     return this.exhaustive();
+   }

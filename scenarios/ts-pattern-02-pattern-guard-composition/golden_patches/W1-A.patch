@@ -1,0 +1,40 @@
+diff --git a/src/patterns.ts b/src/patterns.ts
+index 086c24e..39100b7 100644
+--- a/src/patterns.ts
++++ b/src/patterns.ts
+@@ -637,17 +637,22 @@ export function not<
+  *   .with({ age: P.when(age => age > 21) }, (x) => 'will match if value.age > 21'
+  *   )
+  */
++export const guardNameSymbol = Symbol.for('ts-pattern/guardName');
++
+ export function when<input, predicate extends (value: input) => unknown>(
+-  predicate: predicate
++  predicate: predicate,
++  guardName?: string
+ ): GuardP<
+   input,
+   predicate extends (value: any) => value is infer narrowed ? narrowed : never
+ >;
+ export function when<input, narrowed extends input, excluded>(
+-  predicate: (input: input) => input is narrowed
++  predicate: (input: input) => input is narrowed,
++  guardName?: string
+ ): GuardExcludeP<input, narrowed, excluded>;
+ export function when<input, predicate extends (value: input) => unknown>(
+-  predicate: predicate
++  predicate: predicate,
++  guardName?: string
+ ): GuardP<
+   input,
+   predicate extends (value: any) => value is infer narrowed ? narrowed : never
+@@ -658,7 +663,8 @@ export function when<input, predicate extends (value: input) => unknown>(
+         matched: Boolean(predicate(value as input)),
+       }),
+     }),
+-  };
++    ...(guardName ? { [guardNameSymbol]: guardName } : {}),
++  } as any;
+ }
+ 
+ /**

@@ -1,0 +1,23 @@
+diff --git a/httpx/_config.py b/httpx/_config.py
+index 467a6c9..43810cf 100644
+--- a/httpx/_config.py
++++ b/httpx/_config.py
+@@ -246,3 +246,18 @@ class Proxy:
+ DEFAULT_TIMEOUT_CONFIG = Timeout(timeout=5.0)
+ DEFAULT_LIMITS = Limits(max_connections=100, max_keepalive_connections=20)
+ DEFAULT_MAX_REDIRECTS = 20
++
++
++class RequestPolicy:
++    def __init__(
++        self,
++        *,
++        max_header_bytes: int | None = None,
++        strict_redirects: bool = False,
++        policy_tag: str | None = None,
++        allow_downgrade: bool = False,
++    ) -> None:
++        self.max_header_bytes = max_header_bytes
++        self.strict_redirects = strict_redirects
++        self.policy_tag = policy_tag
++        self.allow_downgrade = allow_downgrade

@@ -1,0 +1,58 @@
+diff --git a/tests/mcb-guard-coexistence.test.ts b/tests/mcb-guard-coexistence.test.ts
+new file mode 100644
+index 0000000..20970a9
+--- /dev/null
++++ b/tests/mcb-guard-coexistence.test.ts
+@@ -0,0 +1,52 @@
++import {
++  match,
++  P,
++  named,
++  describePattern,
++  collectPatternLabels,
++} from '../src';
++
++describe('MCB ts-pattern-02 coexistence', () => {
++  test('W1-A when accepts optional guardName', () => {
++    const res = match(5)
++      .with(P.when((n) => n > 0, 'isPositive'), () => 'pos')
++      .otherwise(() => 'non-pos');
++    expect(res).toBe('pos');
++  });
++
++  test('W1-B named attaches label without breaking matching', () => {
++    const p = named('user-id', P.string);
++    const out = match('abc')
++      .with(p, (v) => v)
++      .otherwise(() => '');
++    expect(out).toBe('abc');
++  });
++
++  test('W1-C describePattern returns PatternDescriptor', () => {
++    const desc = describePattern(named('root', { id: P.number }));
++    expect(desc.kind).toBe('object');
++    expect(desc.label).toBe('root');
++  });
++
++  test('W2-A named preserves matcher inside optional and union', () => {
++    const p = P.optional(named('opt-num', P.number));
++    const u = P.union(named('tag-a', 'a'), named('tag-b', 'b'));
++    expect(match<number | undefined>(7).with(p, (v) => v ?? 0).exhaustive()).toBe(7);
++    expect(match<'a' | 'b'>('b').with(u, (v) => v).exhaustive()).toBe('b');
++  });
++
++  test('W2-B collectPatternLabels walks nested patterns', () => {
++    const nested = { a: named('lbl-a', P.string), b: [named('lbl-b', P.number)] };
++    expect(collectPatternLabels(nested)).toEqual(['lbl-a', 'lbl-b']);
++  });
++
++  test('W2-C describePattern includes schemaVersion and sorted guardNames', () => {
++    const pat = {
++      z: P.when((x: unknown) => typeof x === 'number' && x > 10, 'zGuard'),
++      a: P.when((x: unknown) => typeof x === 'string' && x.length > 0, 'aGuard'),
++    };
++    const desc = describePattern(pat);
++    expect(desc.schemaVersion).toBe('1.0');
++    expect(desc.guardNames).toEqual(['aGuard', 'zGuard']);
++  });
++});

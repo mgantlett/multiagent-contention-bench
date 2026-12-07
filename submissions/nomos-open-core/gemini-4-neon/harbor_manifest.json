@@ -1,0 +1,15 @@
+{
+  "dataset": "multiagent-contention-bench@1.0",
+  "agent_name": "nomos-open-core",
+  "model_id": "gemini-4-neon (Gemini CLI 0.71.1)",
+  "image_set_digest": "sha256:13fdda521c739673036ed3660d3fcc690f569d62967455bfbc0c2c197e084d9e",
+  "total_tasks": 6,
+  "oracle_gated_tasks": 6,
+  "control_job_uuid": "mcb-ctrl-2bc949e7e46e",
+  "treatment_job_uuid": "mcb-treat-2bc949e7e46e",
+  "pass_rate_pct": 66.67,
+  "debt_free_rate_pct": 66.67,
+  "lift_pp": 16.67,
+  "receipt_sha256": "2bc949e7e46e648378d116cae6d92ff9640bb67705ca67c6ea8e8b8e5720a0a0",
+  "submit_command": "uv run lb submit https://hub.harborframework.com/jobs/mcb-treat-2bc949e7e46e"
+}

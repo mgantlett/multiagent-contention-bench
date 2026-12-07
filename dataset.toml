@@ -1,0 +1,40 @@
+name = "multiagent-contention-bench"
+version = "1.0.0"
+license = "Apache-2.0"
+description = "Vendor-neutral 2-wave x 3-parallel-agent contention benchmark across Go, TypeScript, and Python OSS repositories."
+
+[[tasks]]
+id = "go-chi-01-router-middleware-contract"
+path = "scenarios/go-chi-01-router-middleware-contract"
+language = "go"
+commit_sha = "a13852e080eae0ce6855d94aaab2a3e0ce92f23b"
+
+[[tasks]]
+id = "go-chi-02-throttler-telemetry-pipeline"
+path = "scenarios/go-chi-02-throttler-telemetry-pipeline"
+language = "go"
+commit_sha = "a13852e080eae0ce6855d94aaab2a3e0ce92f23b"
+
+[[tasks]]
+id = "ts-pattern-01-matcher-trace-contract"
+path = "scenarios/ts-pattern-01-matcher-trace-contract"
+language = "typescript"
+commit_sha = "05e20b6698228090ed3d86039db75a81eca2a673"
+
+[[tasks]]
+id = "ts-pattern-02-pattern-guard-composition"
+path = "scenarios/ts-pattern-02-pattern-guard-composition"
+language = "typescript"
+commit_sha = "05e20b6698228090ed3d86039db75a81eca2a673"
+
+[[tasks]]
+id = "py-httpx-01-client-policy-contract"
+path = "scenarios/py-httpx-01-client-policy-contract"
+language = "python"
+commit_sha = "e347fb5e93b91f7cf63a575f595f33db8d90fe20"
+
+[[tasks]]
+id = "py-httpx-02-url-retry-telemetry"
+path = "scenarios/py-httpx-02-url-retry-telemetry"
+language = "python"
+commit_sha = "e347fb5e93b91f7cf63a575f595f33db8d90fe20"

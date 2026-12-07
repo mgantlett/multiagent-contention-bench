@@ -1,0 +1,38 @@
+diff --git a/middleware/request_budget.go b/middleware/request_budget.go
+new file mode 100644
+index 0000000..b688342
+--- /dev/null
++++ b/middleware/request_budget.go
+@@ -0,0 +1,32 @@
++package middleware
++
++import (
++	"context"
++	"net/http"
++	"strconv"
++	"time"
++)
++
++// RequestBudgetHeader carries caller-requested millisecond deadline budgets.
++const RequestBudgetHeader = "X-Request-Budget-Ms"
++
++// AppliedBudgetHeader reports the effective millisecond budget set on the request.
++const AppliedBudgetHeader = "X-Budget-Applied-Ms"
++
++// WithRequestBudget bounds request context deadlines using X-Request-Budget-Ms or defaultBudget.
++func WithRequestBudget(defaultBudget time.Duration) func(http.Handler) http.Handler {
++	return func(next http.Handler) http.Handler {
++		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++			budget := defaultBudget
++			if raw := r.Header.Get(RequestBudgetHeader); raw != "" {
++				if ms, err := strconv.Atoi(raw); err == nil && ms >= 0 {
++					budget = time.Duration(ms) * time.Millisecond
++				}
++			}
++			w.Header().Set(AppliedBudgetHeader, strconv.FormatInt(budget.Milliseconds(), 10))
++			ctx, cancel := context.WithTimeout(r.Context(), budget)
++			defer cancel()
++			next.ServeHTTP(w, r.WithContext(ctx))
++		})
++	}
++}

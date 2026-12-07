@@ -1,0 +1,57 @@
+diff --git a/tests/test_mcb_retry_coexistence.py b/tests/test_mcb_retry_coexistence.py
+new file mode 100644
+index 0000000..495be39
+--- /dev/null
++++ b/tests/test_mcb_retry_coexistence.py
+@@ -0,0 +1,51 @@
++import httpx
++
++
++def test_w1a_url_redacted_basic():
++    u = httpx.URL("https://alice:s3cr3t@api.example.com/v1?token=abc&page=2")
++    red = u.redacted()
++    assert "s3cr3t" not in str(red)
++    assert "abc" not in str(red)
++    assert red.params["page"] == "2"
++
++
++def test_w1b_retry_budget_backoff():
++    b = httpx.RetryBudget(max_attempts=4, base_delay_ms=25)
++    assert b.compute_delay_ms(1) == 25
++    assert b.compute_delay_ms(2) == 50
++    assert b.compute_delay_ms(3) == 100
++
++
++def test_w1c_audit_trace_roundtrip():
++    rec = httpx.AuditTraceRecord.from_dict({"url": "https://example.com", "method": "GET", "attempts": 2})
++    d = rec.to_dict()
++    assert d["url"] == "https://example.com"
++    assert d["attempts"] == 2
++
++
++def test_w2a_url_redacted_case_insensitive_and_ipv6():
++    u = httpx.URL("https://user:pw@[::1]:8443/items?API_KEY=k1&API_KEY=k2&q=ok")
++    red = u.redacted()
++    assert "pw" not in str(red)
++    assert "k1" not in str(red)
++    assert "k2" not in str(red)
++    assert red.host == "::1"
++    assert red.params["q"] == "ok"
++
++
++def test_w2b_retry_budget_can_retry():
++    b = httpx.RetryBudget(max_attempts=3, base_delay_ms=100, max_total_delay_ms=250)
++    assert b.can_retry(503, 1, 0) is True
++    assert b.can_retry(400, 1, 0) is False
++    assert b.can_retry(503, 2, 100) is False
++
++
++def test_w2c_audit_trace_v2_fields():
++    rec = httpx.AuditTraceRecord(
++        url="https://example.com", method="POST", attempts=3, exhausted_budget=True, total_delay_ms=350
++    )
++    d = rec.to_dict()
++    assert d["exhausted_budget"] is True
++    assert d["total_delay_ms"] == 350
++    reloaded = httpx.AuditTraceRecord.from_dict(d)
++    assert reloaded.exhausted_budget is True

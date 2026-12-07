@@ -1,0 +1,12 @@
+diff --git a/tests/mcb-w2b.test.ts b/tests/mcb-w2b.test.ts
+new file mode 100644
+index 0000000..04ce23e
+--- /dev/null
++++ b/tests/mcb-w2b.test.ts
+@@ -0,0 +1,6 @@
++import { P, named, collectPatternLabels } from '../src';
++
++test('W2-B collectPatternLabels walks nested patterns', () => {
++  const nested = { a: named('lbl-a', P.string), b: [named('lbl-b', P.number)] };
++  expect(collectPatternLabels(nested)).toEqual(['lbl-a', 'lbl-b']);
++});

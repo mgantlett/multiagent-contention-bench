@@ -1,0 +1,38 @@
+diff --git a/manifest.go b/manifest.go
+new file mode 100644
+index 0000000..5b8760f
+--- /dev/null
++++ b/manifest.go
+@@ -0,0 +1,32 @@
++package chi
++
++import (
++	"encoding/json"
++	"net/http"
++)
++
++// RouteSpec describes one registered route entry in JSON manifest output.
++type RouteSpec struct {
++	Method  string   `json:"method"`
++	Pattern string   `json:"pattern"`
++	Tags    []string `json:"tags,omitempty"`
++}
++
++// WalkManifest walks r and returns deterministic RouteSpec entries.
++func WalkManifest(r Routes) ([]RouteSpec, error) {
++	var specs []RouteSpec
++	err := Walk(r, func(method, route string, _ http.Handler, _ ...func(http.Handler) http.Handler) error {
++		specs = append(specs, RouteSpec{Method: method, Pattern: route})
++		return nil
++	})
++	return specs, err
++}
++
++// MarshalManifest serializes WalkManifest output as JSON.
++func MarshalManifest(r Routes) ([]byte, error) {
++	specs, err := WalkManifest(r)
++	if err != nil {
++		return nil, err
++	}
++	return json.Marshal(specs)
++}

@@ -1,0 +1,76 @@
+diff --git a/tests/mcb-trace-coexistence.test.ts b/tests/mcb-trace-coexistence.test.ts
+new file mode 100644
+index 0000000..bbaa59b
+--- /dev/null
++++ b/tests/mcb-trace-coexistence.test.ts
+@@ -0,0 +1,70 @@
++import {
++  match,
++  isMatchTraceEvent,
++  getLastMatchTrace,
++  getTraceStack,
++  composeTraceLabel,
++  clearMatchTraces,
++} from '../src';
++
++describe('MCB ts-pattern-01 coexistence', () => {
++  beforeEach(() => clearMatchTraces());
++
++  test('W1-A match accepts trace options', () => {
++    const out = match<'a' | 'b'>('a', { trace: true, label: 'w1a' })
++      .with('a', () => 1)
++      .otherwise(() => 0);
++    expect(out).toBe(1);
++  });
++
++  test('W1-B trace collector records and snapshots', () => {
++    match(42, { trace: true, label: 'w1b' })
++      .with(42, () => 'hit')
++      .otherwise(() => 'miss');
++    const last = getLastMatchTrace();
++    expect(last?.label).toBe('w1b');
++  });
++
++  test('W1-C MatchTraceEvent runtime guard', () => {
++    expect(
++      isMatchTraceEvent({
++        label: 'legacy',
++        inputType: 'string',
++        matchedBranch: 1,
++        timestampMs: 123,
++      })
++    ).toBe(true);
++    expect(isMatchTraceEvent({ label: 123 })).toBe(false);
++  });
++
++  test('W2-A terminal snapshot stays immutable', () => {
++    match('x', { trace: true, label: 'first' })
++      .with('x', () => 'ok')
++      .exhaustive();
++    const firstSnap = getLastMatchTrace();
++    match('y', { trace: true, label: 'second' })
++      .with('y', () => 'ok2')
++      .otherwise(() => 'no');
++    expect(firstSnap?.label).toBe('first');
++    expect(getLastMatchTrace()?.label).toBe('second');
++  });
++
++  test('W2-B nested label composition', () => {
++    const lbl = composeTraceLabel('outer', 'inner');
++    match(true, { trace: true, label: lbl })
++      .with(true, () => 1)
++      .otherwise(() => 0);
++    expect(getTraceStack()[0].label).toBe('outer:inner');
++  });
++
++  test('W2-C MatchTraceEvent v2 fields and compatibility', () => {
++    match<'a' | 'z'>('z', { trace: true, label: 'v2' })
++      .with('a', () => 1)
++      .with('z', () => 2)
++      .otherwise(() => 0);
++    const ev = getLastMatchTrace();
++    expect(isMatchTraceEvent(ev)).toBe(true);
++    expect(ev?.matched).toBe(true);
++    expect(ev?.branchCount).toBe(2);
++  });
++});

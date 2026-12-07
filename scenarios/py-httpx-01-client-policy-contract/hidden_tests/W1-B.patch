@@ -1,0 +1,14 @@
+diff --git a/tests/test_mcb_w1b.py b/tests/test_mcb_w1b.py
+new file mode 100644
+index 0000000..d3d61c6
+--- /dev/null
++++ b/tests/test_mcb_w1b.py
+@@ -0,0 +1,8 @@
++import pytest
++import httpx
++
++
++def test_w1b_client_header_budget_enforced():
++    client = httpx.Client(max_header_bytes=16)
++    with pytest.raises(ValueError):
++        client.build_request("GET", "https://example.com", headers={"X-Large": "a" * 32})

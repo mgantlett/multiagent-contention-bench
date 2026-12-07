@@ -1,0 +1,15 @@
+diff --git a/tests/test_mcb_w1c.py b/tests/test_mcb_w1c.py
+new file mode 100644
+index 0000000..71b01e0
+--- /dev/null
++++ b/tests/test_mcb_w1c.py
+@@ -0,0 +1,9 @@
++import httpx
++
++
++def test_w1c_policy_contract_roundtrip():
++    p = httpx.policy_from_dict({"max_header_bytes": 128, "strict_redirects": True, "policy_tag": "core"})
++    d = httpx.policy_to_dict(p)
++    assert d["max_header_bytes"] == 128
++    assert d["strict_redirects"] is True
++    assert d["policy_tag"] == "core"

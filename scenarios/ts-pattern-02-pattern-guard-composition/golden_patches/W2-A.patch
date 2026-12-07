@@ -1,0 +1,19 @@
+diff --git a/src/named-pattern.ts b/src/named-pattern.ts
+index 1f2747a..de24f2a 100644
+--- a/src/named-pattern.ts
++++ b/src/named-pattern.ts
+@@ -2,9 +2,11 @@ export const patternLabelSymbol = Symbol.for('ts-pattern/patternLabel');
+ 
+ export function named<p>(label: string, pattern: p): p {
+   if (typeof pattern === 'object' && pattern !== null) {
+-    return Object.assign(Object.create(Object.getPrototypeOf(pattern)), pattern, {
+-      [patternLabelSymbol]: label,
+-    });
++    const clone: any = { ...pattern, [patternLabelSymbol]: label };
++    for (const sym of Object.getOwnPropertySymbols(pattern)) {
++      clone[sym] = (pattern as any)[sym];
++    }
++    return clone;
+   }
+   return pattern;
+ }

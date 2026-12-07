@@ -1,0 +1,14 @@
+diff --git a/httpx/_client.py b/httpx/_client.py
+index 7e3b948..52d7cdc 100644
+--- a/httpx/_client.py
++++ b/httpx/_client.py
+@@ -378,6 +378,9 @@ class BaseClient:
+         """
+         url = self._merge_url(url)
+         headers = self._merge_headers(headers)
++        pol = getattr(self, "_policy", None)
++        if pol is not None and pol.policy_tag and "x-httpx-policy-tag" not in headers:
++            headers["X-HTTPX-Policy-Tag"] = pol.policy_tag
+         self._enforce_header_budget(headers)
+         cookies = self._merge_cookies(cookies)
+         params = self._merge_queryparams(params)

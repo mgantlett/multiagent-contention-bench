@@ -1,0 +1,21 @@
+diff --git a/mcb_w2a_test.go b/mcb_w2a_test.go
+new file mode 100644
+index 0000000..b6371d4
+--- /dev/null
++++ b/mcb_w2a_test.go
+@@ -0,0 +1,15 @@
++package chi
++
++import "testing"
++
++func TestW2ASubrouterMetaPreserved(t *testing.T) {
++	rctx := NewRouteContext()
++	rctx.SetMeta("route_tag", "parent")
++	snap := rctx.SnapshotMeta()
++	rctx.Reset()
++	rctx.SetMeta("child", "1")
++	rctx.RestoreMeta(snap)
++	if v, ok := rctx.GetMeta("route_tag"); !ok || v != "parent" {
++		t.Fatalf("expected parent meta restored, got %q", v)
++	}
++}

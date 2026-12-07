@@ -1,0 +1,12 @@
+diff --git a/tests/mcb-w1c.test.ts b/tests/mcb-w1c.test.ts
+new file mode 100644
+index 0000000..114682b
+--- /dev/null
++++ b/tests/mcb-w1c.test.ts
+@@ -0,0 +1,6 @@
++import { isMatchTraceEvent } from '../src';
++
++test('W1-C MatchTraceEvent runtime guard', () => {
++  expect(isMatchTraceEvent({ label: 'legacy', inputType: 'string', matchedBranch: 1, timestampMs: 123 })).toBe(true);
++  expect(isMatchTraceEvent({ label: 123 })).toBe(false);
++});

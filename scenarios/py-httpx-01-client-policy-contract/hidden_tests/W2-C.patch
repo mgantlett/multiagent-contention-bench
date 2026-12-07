@@ -1,0 +1,16 @@
+diff --git a/tests/test_mcb_w2c.py b/tests/test_mcb_w2c.py
+new file mode 100644
+index 0000000..4762b1b
+--- /dev/null
++++ b/tests/test_mcb_w2c.py
+@@ -0,0 +1,10 @@
++import httpx
++
++
++def test_w2c_policy_contract_v2_fields():
++    p = httpx.RequestPolicy(max_header_bytes=256, allow_downgrade=True)
++    d = httpx.policy_to_dict(p)
++    assert d["schema_version"] == "1.0"
++    assert d["allow_downgrade"] is True
++    reloaded = httpx.policy_from_dict(d)
++    assert reloaded.allow_downgrade is True

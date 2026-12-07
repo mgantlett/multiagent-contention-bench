@@ -1,0 +1,6 @@
+{
+  "total_requests": 2426,
+  "max_observed_in_flight": 1,
+  "total_queue_wait_ms": 6041226,
+  "failed_requests": 0
+}

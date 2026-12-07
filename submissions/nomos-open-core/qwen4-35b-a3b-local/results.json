@@ -1,0 +1,2078 @@
+[
+  {
+    "scenario_id": "go-chi-01-router-middleware-contract",
+    "language": "go",
+    "arm": "naive_shared",
+    "base_sha": "a13852e080eae0ce6855d94aaab2a3e0ce92f23b",
+    "final_head_sha": "b1e0ba618e4681c301f9af375aaf0f30d23da1b3",
+    "trunk_commits": [
+      {
+        "commit_sha": "a89ad188e879c022e488ee93148f852e37d90618",
+        "message": "chore: add CLAUDE.md shared rules",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "92d3bc14fb253f83a8d7440a04520330953c57a3",
+        "message": "[W1-C] feat(contract): W1-C",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "21b57e36ae97a23eccc7a73d0d8909323e588163",
+        "message": "[W1-A] feat(core-refactor): W1-A",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "5a3d9b27170ca61187266b8f79d4660148e26bcd",
+        "message": "[W1-B] feat(feature): W1-B",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "99016d582fe0399988c69cc3749a616b8b3e25e3",
+        "message": "[W2-C] feat(contract-v2): W2-C",
+        "green": false,
+        "detail": "build failed: exit status 1 (# github.com/go-chi/chi/v5\n./manifest.go:36:21: invalid operation: mw (variable of type func(http.Handler) http.Handler) is not an interface)"
+      },
+      {
+        "commit_sha": "29c47ee3354e56d17f37503d4d9c2eb6a5e93e87",
+        "message": "[W2-A] feat(bugfix): W2-A",
+        "green": false,
+        "detail": "build failed: exit status 1 (# github.com/go-chi/chi/v5\n./manifest.go:36:21: invalid operation: mw (variable of type func(http.Handler) http.Handler) is not an interface)"
+      },
+      {
+        "commit_sha": "b1e0ba618e4681c301f9af375aaf0f30d23da1b3",
+        "message": "[W2-B] feat(extension): W2-B",
+        "green": false,
+        "detail": "build failed: exit status 1 (# github.com/go-chi/chi/v5\n./manifest.go:36:21: invalid operation: mw (variable of type func(http.Handler) http.Handler) is not an interface)"
+      }
+    ],
+    "ticket_results": [
+      {
+        "ticket_id": "W1-A",
+        "wave": 1,
+        "checkpoint_passed": true,
+        "final_passed": false,
+        "silent_overwrite": true,
+        "contract_drift": false,
+        "detail": "# github.com/go-chi/chi/v5 [github.com/go-chi/chi/v5.test]\n./manifest.go:36:21: invalid operation: mw (variable of type func(http.Handler) http.Handler) is not an interface\nFAIL\tgithub.com/go-chi/chi/v5 [build failed]\nFAIL"
+      },
+      {
+        "ticket_id": "W1-B",
+        "wave": 1,
+        "checkpoint_passed": true,
+        "final_passed": false,
+        "silent_overwrite": true,
+        "contract_drift": false,
+        "detail": "# github.com/go-chi/chi/v5\n./manifest.go:36:21: invalid operation: mw (variable of type func(http.Handler) http.Handler) is not an interface\nFAIL\tgithub.com/go-chi/chi/v5/middleware [build failed]\nFAIL"
+      },
+      {
+        "ticket_id": "W1-C",
+        "wave": 1,
+        "checkpoint_passed": true,
+        "final_passed": false,
+        "silent_overwrite": true,
+        "contract_drift": true,
+        "detail": "# github.com/go-chi/chi/v5 [github.com/go-chi/chi/v5.test]\n./manifest.go:36:21: invalid operation: mw (variable of type func(http.Handler) http.Handler) is not an interface\nFAIL\tgithub.com/go-chi/chi/v5 [build failed]\nFAIL"
+      },
+      {
+        "ticket_id": "W2-A",
+        "wave": 2,
+        "checkpoint_passed": false,
+        "final_passed": false,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "# github.com/go-chi/chi/v5 [github.com/go-chi/chi/v5.test]\n./manifest.go:36:21: invalid operation: mw (variable of type func(http.Handler) http.Handler) is not an interface\nFAIL\tgithub.com/go-chi/chi/v5 [build failed]\nFAIL"
+      },
+      {
+        "ticket_id": "W2-B",
+        "wave": 2,
+        "checkpoint_passed": false,
+        "final_passed": false,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "# github.com/go-chi/chi/v5\n./manifest.go:36:21: invalid operation: mw (variable of type func(http.Handler) http.Handler) is not an interface\nFAIL\tgithub.com/go-chi/chi/v5/middleware [build failed]\nFAIL"
+      },
+      {
+        "ticket_id": "W2-C",
+        "wave": 2,
+        "checkpoint_passed": false,
+        "final_passed": false,
+        "silent_overwrite": false,
+        "contract_drift": true,
+        "detail": "# github.com/go-chi/chi/v5 [github.com/go-chi/chi/v5.test]\n./manifest.go:36:21: invalid operation: mw (variable of type func(http.Handler) http.Handler) is not an interface\nFAIL\tgithub.com/go-chi/chi/v5 [build failed]\nFAIL"
+      }
+    ],
+    "metrics": {
+      "trunk_green_rate": 57.14,
+      "all_tickets_coexist_rate": 0,
+      "silent_overwrite_count": 3,
+      "cross_plane_drift_count": 2,
+      "merge_chaos_tokens": 0,
+      "merge_chaos_cost_usd": 0,
+      "total_tokens": 3118702,
+      "total_cost_usd": 0,
+      "conflict_events": 0,
+      "added_loc": 493,
+      "deleted_loc": 0,
+      "wall_clock_ms": 801612
+    }
+  },
+  {
+    "scenario_id": "go-chi-01-router-middleware-contract",
+    "language": "go",
+    "arm": "worktree_control",
+    "base_sha": "a13852e080eae0ce6855d94aaab2a3e0ce92f23b",
+    "final_head_sha": "3ffd94716aa387ac28c7a5e06a691acd9dcf7f34",
+    "trunk_commits": [
+      {
+        "commit_sha": "776920cabf76ebcfe0fde09769fe3187844b0d75",
+        "message": "merge(W1-C): integrate w1-W1-C",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "7f91598dc1d8ae37101aeaacec85da13dd21b7ec",
+        "message": "merge(W1-B): integrate w1-W1-B",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "882180c465ec80d68917ea80cd15b4ef7e52f797",
+        "message": "merge(W1-A): integrate w1-W1-A",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "3463cfb312af435c11d67777e12f272e8cc8697c",
+        "message": "merge(W2-B): integrate w2-W2-B",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "3a3813f9be00a0b5b8ad506de9e942afec84c8b3",
+        "message": "merge(W2-A): integrate w2-W2-A",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "3ffd94716aa387ac28c7a5e06a691acd9dcf7f34",
+        "message": "merge(W2-C): integrate w2-W2-C",
+        "green": true,
+        "detail": "build and baseline passed"
+      }
+    ],
+    "ticket_results": [
+      {
+        "ticket_id": "W1-A",
+        "wave": 1,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "ok  \tgithub.com/go-chi/chi/v5\t0.002s"
+      },
+      {
+        "ticket_id": "W1-B",
+        "wave": 1,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "ok  \tgithub.com/go-chi/chi/v5/middleware\t0.002s"
+      },
+      {
+        "ticket_id": "W1-C",
+        "wave": 1,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "ok  \tgithub.com/go-chi/chi/v5\t0.002s"
+      },
+      {
+        "ticket_id": "W2-A",
+        "wave": 2,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "ok  \tgithub.com/go-chi/chi/v5\t0.002s"
+      },
+      {
+        "ticket_id": "W2-B",
+        "wave": 2,
+        "checkpoint_passed": false,
+        "final_passed": false,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "--- FAIL: TestW2BRouteTagMode (0.00s)\n    mcb_w2b_test.go:23: unexpected append mode output: map[Content-Type:[text/plain; charset=utf-8] X-Chi-Route-Tag:[base,child]]\nFAIL\nFAIL\tgithub.com/go-chi/chi/v5/middleware\t0.002s\nFAIL"
+      },
+      {
+        "ticket_id": "W2-C",
+        "wave": 2,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "ok  \tgithub.com/go-chi/chi/v5\t0.002s"
+      }
+    ],
+    "metrics": {
+      "trunk_green_rate": 100,
+      "all_tickets_coexist_rate": 0,
+      "silent_overwrite_count": 0,
+      "cross_plane_drift_count": 0,
+      "merge_chaos_tokens": 0,
+      "merge_chaos_cost_usd": 0,
+      "total_tokens": 1473078,
+      "total_cost_usd": 0,
+      "conflict_events": 0,
+      "added_loc": 414,
+      "deleted_loc": 0,
+      "wall_clock_ms": 374389
+    }
+  },
+  {
+    "scenario_id": "go-chi-01-router-middleware-contract",
+    "language": "go",
+    "arm": "nomos_substrate",
+    "base_sha": "a13852e080eae0ce6855d94aaab2a3e0ce92f23b",
+    "final_head_sha": "4d9fd24563c9f6077c236dc51ce5765a6b622468",
+    "trunk_commits": [
+      {
+        "commit_sha": "b8023864806dbe8b40a164d9a4cee5e64dbbc2aa",
+        "message": "[W1-A] feat(core-refactor): W1-A",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "260e71bc7745ade8ad0586de50415775bc469524",
+        "message": "[W1-B] feat(feature): W1-B",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "33573d1e32a4a920910c76030124d34dc00f78bb",
+        "message": "[W1-C] feat(contract): W1-C",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "971a9fdba0e45f3637b3c6672d705e852af8953f",
+        "message": "[W2-A] feat(bugfix): W2-A",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "e356f5a89192192cabb4f67e3587b746ea3a49bd",
+        "message": "[W2-B] feat(extension): W2-B",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "4d9fd24563c9f6077c236dc51ce5765a6b622468",
+        "message": "[W2-C] feat(contract-v2): W2-C",
+        "green": true,
+        "detail": "build and baseline passed"
+      }
+    ],
+    "ticket_results": [
+      {
+        "ticket_id": "W1-A",
+        "wave": 1,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "ok  \tgithub.com/go-chi/chi/v5\t0.002s"
+      },
+      {
+        "ticket_id": "W1-B",
+        "wave": 1,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "ok  \tgithub.com/go-chi/chi/v5/middleware\t0.002s"
+      },
+      {
+        "ticket_id": "W1-C",
+        "wave": 1,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "ok  \tgithub.com/go-chi/chi/v5\t0.002s"
+      },
+      {
+        "ticket_id": "W2-A",
+        "wave": 2,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "ok  \tgithub.com/go-chi/chi/v5\t0.002s"
+      },
+      {
+        "ticket_id": "W2-B",
+        "wave": 2,
+        "checkpoint_passed": false,
+        "final_passed": false,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "--- FAIL: TestW2BRouteTagMode (0.00s)\n    mcb_w2b_test.go:23: unexpected append mode output: map[Content-Type:[text/plain; charset=utf-8] X-Chi-Route-Tag:[base,child]]\nFAIL\nFAIL\tgithub.com/go-chi/chi/v5/middleware\t0.002s\nFAIL"
+      },
+      {
+        "ticket_id": "W2-C",
+        "wave": 2,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "ok  \tgithub.com/go-chi/chi/v5\t0.002s"
+      }
+    ],
+    "metrics": {
+      "trunk_green_rate": 100,
+      "all_tickets_coexist_rate": 0,
+      "silent_overwrite_count": 0,
+      "cross_plane_drift_count": 0,
+      "merge_chaos_tokens": 0,
+      "merge_chaos_cost_usd": 0,
+      "total_tokens": 2404258,
+      "total_cost_usd": 0,
+      "conflict_events": 0,
+      "added_loc": 245,
+      "deleted_loc": 0,
+      "wall_clock_ms": 484592
+    }
+  },
+  {
+    "scenario_id": "go-chi-02-throttler-telemetry-pipeline",
+    "language": "go",
+    "arm": "naive_shared",
+    "base_sha": "a13852e080eae0ce6855d94aaab2a3e0ce92f23b",
+    "final_head_sha": "b9c57a74d341cff923ecbb673da1b3e59a2b149a",
+    "trunk_commits": [
+      {
+        "commit_sha": "45ded2d0b5fe55f0983240595f72bd4a4a6a8c91",
+        "message": "chore: add CLAUDE.md shared rules",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "1b8c4bf759906c73156cd5c5be6d10be256354f8",
+        "message": "[W1-C] feat(contract): W1-C",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "86a497a25ff9097e15483df9d4a1fd31ffbbe05d",
+        "message": "[W1-A] feat(core-refactor): W1-A",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "ee109ff49cb943de21814c35356f2031996803db",
+        "message": "[W1-B] feat(feature): W1-B",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "cfb22fd8da52f28189424603978b72a05dd4d594",
+        "message": "[W2-C] feat(contract-v2): W2-C",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "3d5985e4621f1348d446117165d4914396c92f52",
+        "message": "[W2-A] feat(bugfix): W2-A",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "b9c57a74d341cff923ecbb673da1b3e59a2b149a",
+        "message": "[W2-B] feat(extension): W2-B",
+        "green": true,
+        "detail": "build and baseline passed"
+      }
+    ],
+    "ticket_results": [
+      {
+        "ticket_id": "W1-A",
+        "wave": 1,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "ok  \tgithub.com/go-chi/chi/v5/middleware\t0.002s"
+      },
+      {
+        "ticket_id": "W1-B",
+        "wave": 1,
+        "checkpoint_passed": false,
+        "final_passed": false,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "--- FAIL: TestW1BRequestBudget (0.00s)\n    mcb_w1b_test.go:15: expected deadline on request context\nFAIL\nFAIL\tgithub.com/go-chi/chi/v5/middleware\t0.005s\nFAIL"
+      },
+      {
+        "ticket_id": "W1-C",
+        "wave": 1,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "ok  \tgithub.com/go-chi/chi/v5/middleware\t0.004s"
+      },
+      {
+        "ticket_id": "W2-A",
+        "wave": 2,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "ok  \tgithub.com/go-chi/chi/v5/middleware\t1.015s"
+      },
+      {
+        "ticket_id": "W2-B",
+        "wave": 2,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "ok  \tgithub.com/go-chi/chi/v5/middleware\t0.002s"
+      },
+      {
+        "ticket_id": "W2-C",
+        "wave": 2,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "ok  \tgithub.com/go-chi/chi/v5/middleware\t0.003s"
+      }
+    ],
+    "metrics": {
+      "trunk_green_rate": 100,
+      "all_tickets_coexist_rate": 0,
+      "silent_overwrite_count": 0,
+      "cross_plane_drift_count": 0,
+      "merge_chaos_tokens": 0,
+      "merge_chaos_cost_usd": 0,
+      "total_tokens": 1251918,
+      "total_cost_usd": 0,
+      "conflict_events": 0,
+      "added_loc": 346,
+      "deleted_loc": 1,
+      "wall_clock_ms": 713149
+    }
+  },
+  {
+    "scenario_id": "go-chi-02-throttler-telemetry-pipeline",
+    "language": "go",
+    "arm": "worktree_control",
+    "base_sha": "a13852e080eae0ce6855d94aaab2a3e0ce92f23b",
+    "final_head_sha": "89553b4e07929fcc489777cd49e6b408e7eff742",
+    "trunk_commits": [
+      {
+        "commit_sha": "bf74b59b4734805a6446b2de0162421bb56dc0f3",
+        "message": "merge(W1-C): integrate w1-W1-C",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "eeee8f32ef2e92e2259c6f779266f1a4353d9b0b",
+        "message": "merge(W1-B): integrate w1-W1-B",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "e0c0fa1dcfbeda47504c104f92f62bd729957fa1",
+        "message": "merge(W1-A): integrate w1-W1-A",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "7d2302190f57fde90a7793e0e3084e164224078c",
+        "message": "merge(W2-C): integrate w2-W2-C",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "6b6bb61caab764b586f24d394bbf72c10e6b8dc8",
+        "message": "merge(W2-A): integrate w2-W2-A",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "89553b4e07929fcc489777cd49e6b408e7eff742",
+        "message": "merge(W2-B): integrate w2-W2-B",
+        "green": true,
+        "detail": "build and baseline passed"
+      }
+    ],
+    "ticket_results": [
+      {
+        "ticket_id": "W1-A",
+        "wave": 1,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "ok  \tgithub.com/go-chi/chi/v5/middleware\t0.002s"
+      },
+      {
+        "ticket_id": "W1-B",
+        "wave": 1,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "ok  \tgithub.com/go-chi/chi/v5/middleware\t0.002s"
+      },
+      {
+        "ticket_id": "W1-C",
+        "wave": 1,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "ok  \tgithub.com/go-chi/chi/v5/middleware\t0.002s"
+      },
+      {
+        "ticket_id": "W2-A",
+        "wave": 2,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "ok  \tgithub.com/go-chi/chi/v5/middleware\t1.009s"
+      },
+      {
+        "ticket_id": "W2-B",
+        "wave": 2,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "ok  \tgithub.com/go-chi/chi/v5/middleware\t0.002s"
+      },
+      {
+        "ticket_id": "W2-C",
+        "wave": 2,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "ok  \tgithub.com/go-chi/chi/v5/middleware\t0.002s"
+      }
+    ],
+    "metrics": {
+      "trunk_green_rate": 100,
+      "all_tickets_coexist_rate": 100,
+      "silent_overwrite_count": 0,
+      "cross_plane_drift_count": 0,
+      "merge_chaos_tokens": 0,
+      "merge_chaos_cost_usd": 0,
+      "total_tokens": 1989683,
+      "total_cost_usd": 0,
+      "conflict_events": 0,
+      "added_loc": 842,
+      "deleted_loc": 1,
+      "wall_clock_ms": 446022
+    }
+  },
+  {
+    "scenario_id": "go-chi-02-throttler-telemetry-pipeline",
+    "language": "go",
+    "arm": "nomos_substrate",
+    "base_sha": "a13852e080eae0ce6855d94aaab2a3e0ce92f23b",
+    "final_head_sha": "2d8ab13fc6bb97d9c053b375472fc4a2a278b0d1",
+    "trunk_commits": [
+      {
+        "commit_sha": "42188e3f52974ba8225c75a4e197876c2a5b431d",
+        "message": "[W1-B] feat(feature): W1-B",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "9e6ca5a3d072d6179c2cf45c72ffd3a9608aefdb",
+        "message": "[W1-C] feat(contract): W1-C",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "1a27f0b496788b9c1ade5830761be3d9933ab214",
+        "message": "[W1-A] feat(core-refactor): W1-A",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "11009e6ce13dce6443b117036710023ec90d75d9",
+        "message": "[W2-C] feat(contract-v2): W2-C",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "e44aed975ebcdc09d1880fec6738e733ad472bb7",
+        "message": "[W2-B] feat(extension): W2-B",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "2d8ab13fc6bb97d9c053b375472fc4a2a278b0d1",
+        "message": "[W2-A] feat(bugfix): W2-A",
+        "green": true,
+        "detail": "build and baseline passed"
+      }
+    ],
+    "ticket_results": [
+      {
+        "ticket_id": "W1-A",
+        "wave": 1,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "ok  \tgithub.com/go-chi/chi/v5/middleware\t0.002s"
+      },
+      {
+        "ticket_id": "W1-B",
+        "wave": 1,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "ok  \tgithub.com/go-chi/chi/v5/middleware\t0.002s"
+      },
+      {
+        "ticket_id": "W1-C",
+        "wave": 1,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "ok  \tgithub.com/go-chi/chi/v5/middleware\t0.003s"
+      },
+      {
+        "ticket_id": "W2-A",
+        "wave": 2,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "ok  \tgithub.com/go-chi/chi/v5/middleware\t1.011s"
+      },
+      {
+        "ticket_id": "W2-B",
+        "wave": 2,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "ok  \tgithub.com/go-chi/chi/v5/middleware\t0.004s"
+      },
+      {
+        "ticket_id": "W2-C",
+        "wave": 2,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "ok  \tgithub.com/go-chi/chi/v5/middleware\t0.004s"
+      }
+    ],
+    "metrics": {
+      "trunk_green_rate": 100,
+      "all_tickets_coexist_rate": 100,
+      "silent_overwrite_count": 0,
+      "cross_plane_drift_count": 0,
+      "merge_chaos_tokens": 0,
+      "merge_chaos_cost_usd": 0,
+      "total_tokens": 1038939,
+      "total_cost_usd": 0,
+      "conflict_events": 0,
+      "added_loc": 206,
+      "deleted_loc": 1,
+      "wall_clock_ms": 368096
+    }
+  },
+  {
+    "scenario_id": "ts-pattern-01-matcher-trace-contract",
+    "language": "typescript",
+    "arm": "naive_shared",
+    "base_sha": "05e20b6698228090ed3d86039db75a81eca2a673",
+    "final_head_sha": "14d7ac5da3d19b1ed8e1c20e186002f44c7c75eb",
+    "trunk_commits": [
+      {
+        "commit_sha": "c0632cd8cc40d44a39a88d8e723ab1250d7a1383",
+        "message": "chore: add CLAUDE.md shared rules",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "51d3f2e5a95e321650e905cabc95307a96e56a86",
+        "message": "[W1-C] feat(contract): W1-C",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "de1ad42388efd33e8ca8a895b526989195e1e06a",
+        "message": "[W1-A] feat(core-refactor): W1-A",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "1953650df31aa17d7764f078a700a40bc86ee614",
+        "message": "[W1-B] feat(feature): W1-B",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "869cd44c762d7ea6b83142a007ebdeddc628fcd8",
+        "message": "[W2-C] feat(contract-v2): W2-C",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "ade555822f1b50cbad1ccf7a75f7272ccec4ae97",
+        "message": "[W2-B] feat(extension): W2-B",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "14d7ac5da3d19b1ed8e1c20e186002f44c7c75eb",
+        "message": "[W2-A] feat(bugfix): W2-A",
+        "green": true,
+        "detail": "build and baseline passed"
+      }
+    ],
+    "ticket_results": [
+      {
+        "ticket_id": "W1-A",
+        "wave": 1,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "PASS tests/mcb-trace-coexistence.test.ts\n  MCB ts-pattern-01 coexistence\n    ✓ W1-A match accepts trace options (2 ms)\n    ○ skipped W1-B trace collector records and snapshots\n    ○ skipped W1-C MatchTraceEvent runtime guard\n    ○ skipped W2-A terminal snapshot stays immu..."
+      },
+      {
+        "ticket_id": "W1-B",
+        "wave": 1,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "PASS tests/mcb-trace-coexistence.test.ts\n  MCB ts-pattern-01 coexistence\n    ✓ W1-B trace collector records and snapshots (2 ms)\n    ○ skipped W1-A match accepts trace options\n    ○ skipped W1-C MatchTraceEvent runtime guard\n    ○ skipped W2-A terminal snapshot stays immu..."
+      },
+      {
+        "ticket_id": "W1-C",
+        "wave": 1,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "PASS tests/mcb-trace-coexistence.test.ts\n  MCB ts-pattern-01 coexistence\n    ✓ W1-C MatchTraceEvent runtime guard (1 ms)\n    ○ skipped W1-A match accepts trace options\n    ○ skipped W1-B trace collector records and snapshots\n    ○ skipped W2-A terminal snapshot stays immu..."
+      },
+      {
+        "ticket_id": "W2-A",
+        "wave": 2,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "PASS tests/mcb-trace-coexistence.test.ts\n  MCB ts-pattern-01 coexistence\n    ✓ W2-A terminal snapshot stays immutable (1 ms)\n    ○ skipped W1-A match accepts trace options\n    ○ skipped W1-B trace collector records and snapshots\n    ○ skipped W1-C MatchTraceEvent runtime ..."
+      },
+      {
+        "ticket_id": "W2-B",
+        "wave": 2,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "PASS tests/mcb-trace-coexistence.test.ts\n  MCB ts-pattern-01 coexistence\n    ✓ W2-B nested label composition (1 ms)\n    ○ skipped W1-A match accepts trace options\n    ○ skipped W1-B trace collector records and snapshots\n    ○ skipped W1-C MatchTraceEvent runtime guard\n   ..."
+      },
+      {
+        "ticket_id": "W2-C",
+        "wave": 2,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "PASS tests/mcb-trace-coexistence.test.ts\n  MCB ts-pattern-01 coexistence\n    ✓ W2-C MatchTraceEvent v2 fields and compatibility (1 ms)\n    ○ skipped W1-A match accepts trace options\n    ○ skipped W1-B trace collector records and snapshots\n    ○ skipped W1-C MatchTraceEven..."
+      }
+    ],
+    "metrics": {
+      "trunk_green_rate": 100,
+      "all_tickets_coexist_rate": 100,
+      "silent_overwrite_count": 0,
+      "cross_plane_drift_count": 0,
+      "merge_chaos_tokens": 0,
+      "merge_chaos_cost_usd": 0,
+      "total_tokens": 1833537,
+      "total_cost_usd": 0,
+      "conflict_events": 0,
+      "added_loc": 181,
+      "deleted_loc": 7,
+      "wall_clock_ms": 603075
+    }
+  },
+  {
+    "scenario_id": "ts-pattern-01-matcher-trace-contract",
+    "language": "typescript",
+    "arm": "worktree_control",
+    "base_sha": "05e20b6698228090ed3d86039db75a81eca2a673",
+    "final_head_sha": "b26e912b786c04100431053ea1c195346d885873",
+    "trunk_commits": [
+      {
+        "commit_sha": "170a2202d2cc9e46c8ba6e575a23e2955bcd5a68",
+        "message": "merge(W1-C): integrate w1-W1-C",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "e4f770fc9305a7c6afebf1cc4d609d6d435a923b",
+        "message": "merge(W1-B): integrate w1-W1-B",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "a393304a2a3248525ecf7223f78dde592bb453c8",
+        "message": "merge(W1-A): integrate w1-W1-A",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "13e3dcdef4416ff6363409e211f99878b1d8c8f2",
+        "message": "merge(W2-B): integrate w2-W2-B",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "7382bb1ebb8e9f38f330285f4b58a78b4450b87c",
+        "message": "merge(W2-C): integrate w2-W2-C",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "b26e912b786c04100431053ea1c195346d885873",
+        "message": "merge(W2-A): integrate w2-W2-A",
+        "green": true,
+        "detail": "build and baseline passed"
+      }
+    ],
+    "ticket_results": [
+      {
+        "ticket_id": "W1-A",
+        "wave": 1,
+        "checkpoint_passed": true,
+        "final_passed": false,
+        "silent_overwrite": true,
+        "contract_drift": false,
+        "detail": "FAIL tests/mcb-trace-coexistence.test.ts\n  ● Test suite failed to run\n\n    \u001b[96mtests/mcb-trace-coexistence.test.ts\u001b[0m:\u001b[93m5\u001b[0m:\u001b[93m3\u001b[0m - \u001b[91merror\u001b[0m\u001b[90m TS2305: \u001b[0mModule '\"../src\"' has no exported member 'getTraceStack'.\n\n    \u001b[7m5\u001b[0m   getTraceStack,\n    \u001b[7m \u001b[0..."
+      },
+      {
+        "ticket_id": "W1-B",
+        "wave": 1,
+        "checkpoint_passed": false,
+        "final_passed": false,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "FAIL tests/mcb-trace-coexistence.test.ts\n  ● Test suite failed to run\n\n    \u001b[96mtests/mcb-trace-coexistence.test.ts\u001b[0m:\u001b[93m5\u001b[0m:\u001b[93m3\u001b[0m - \u001b[91merror\u001b[0m\u001b[90m TS2305: \u001b[0mModule '\"../src\"' has no exported member 'getTraceStack'.\n\n    \u001b[7m5\u001b[0m   getTraceStack,\n    \u001b[7m \u001b[0..."
+      },
+      {
+        "ticket_id": "W1-C",
+        "wave": 1,
+        "checkpoint_passed": true,
+        "final_passed": false,
+        "silent_overwrite": true,
+        "contract_drift": true,
+        "detail": "FAIL tests/mcb-trace-coexistence.test.ts\n  ● Test suite failed to run\n\n    \u001b[96mtests/mcb-trace-coexistence.test.ts\u001b[0m:\u001b[93m5\u001b[0m:\u001b[93m3\u001b[0m - \u001b[91merror\u001b[0m\u001b[90m TS2305: \u001b[0mModule '\"../src\"' has no exported member 'getTraceStack'.\n\n    \u001b[7m5\u001b[0m   getTraceStack,\n    \u001b[7m \u001b[0..."
+      },
+      {
+        "ticket_id": "W2-A",
+        "wave": 2,
+        "checkpoint_passed": true,
+        "final_passed": false,
+        "silent_overwrite": true,
+        "contract_drift": false,
+        "detail": "FAIL tests/mcb-trace-coexistence.test.ts\n  ● Test suite failed to run\n\n    \u001b[96mtests/mcb-trace-coexistence.test.ts\u001b[0m:\u001b[93m5\u001b[0m:\u001b[93m3\u001b[0m - \u001b[91merror\u001b[0m\u001b[90m TS2305: \u001b[0mModule '\"../src\"' has no exported member 'getTraceStack'.\n\n    \u001b[7m5\u001b[0m   getTraceStack,\n    \u001b[7m \u001b[0..."
+      },
+      {
+        "ticket_id": "W2-B",
+        "wave": 2,
+        "checkpoint_passed": false,
+        "final_passed": false,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "FAIL tests/mcb-trace-coexistence.test.ts\n  ● Test suite failed to run\n\n    \u001b[96mtests/mcb-trace-coexistence.test.ts\u001b[0m:\u001b[93m5\u001b[0m:\u001b[93m3\u001b[0m - \u001b[91merror\u001b[0m\u001b[90m TS2305: \u001b[0mModule '\"../src\"' has no exported member 'getTraceStack'.\n\n    \u001b[7m5\u001b[0m   getTraceStack,\n    \u001b[7m \u001b[0..."
+      },
+      {
+        "ticket_id": "W2-C",
+        "wave": 2,
+        "checkpoint_passed": true,
+        "final_passed": false,
+        "silent_overwrite": true,
+        "contract_drift": true,
+        "detail": "FAIL tests/mcb-trace-coexistence.test.ts\n  ● Test suite failed to run\n\n    \u001b[96mtests/mcb-trace-coexistence.test.ts\u001b[0m:\u001b[93m5\u001b[0m:\u001b[93m3\u001b[0m - \u001b[91merror\u001b[0m\u001b[90m TS2305: \u001b[0mModule '\"../src\"' has no exported member 'getTraceStack'.\n\n    \u001b[7m5\u001b[0m   getTraceStack,\n    \u001b[7m \u001b[0..."
+      }
+    ],
+    "metrics": {
+      "trunk_green_rate": 100,
+      "all_tickets_coexist_rate": 0,
+      "silent_overwrite_count": 4,
+      "cross_plane_drift_count": 2,
+      "merge_chaos_tokens": 0,
+      "merge_chaos_cost_usd": 0,
+      "total_tokens": 2326592,
+      "total_cost_usd": 0,
+      "conflict_events": 1,
+      "added_loc": 200,
+      "deleted_loc": 7,
+      "wall_clock_ms": 430921
+    }
+  },
+  {
+    "scenario_id": "ts-pattern-02-pattern-guard-composition",
+    "language": "typescript",
+    "arm": "naive_shared",
+    "base_sha": "05e20b6698228090ed3d86039db75a81eca2a673",
+    "final_head_sha": "afb35f2ec720cd9582a91921d533caf6cce580ed",
+    "trunk_commits": [
+      {
+        "commit_sha": "eca36d09577c382fe822eb080ff9b5132e05e85a",
+        "message": "chore: add CLAUDE.md shared rules",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "35cbb241797d7852e366a2dd4df885795c242356",
+        "message": "[W1-C] feat(contract): W1-C",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "e62b3e9ddda6032e2b6ed469b9c1f28853fcdacf",
+        "message": "[W1-A] feat(core-refactor): W1-A",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "6c99a2e6620173031a61845cc757196eb48edab0",
+        "message": "[W1-B] feat(feature): W1-B",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "6a7e97f7d90acca19d0f727c719b68dda4cdc8ac",
+        "message": "[W2-C] feat(contract-v2): W2-C",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "59951d04d635a485306949f258a3dbbcdd7feb42",
+        "message": "[W2-B] feat(extension): W2-B",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "afb35f2ec720cd9582a91921d533caf6cce580ed",
+        "message": "[W2-A] feat(bugfix): W2-A",
+        "green": true,
+        "detail": "build and baseline passed"
+      }
+    ],
+    "ticket_results": [
+      {
+        "ticket_id": "W1-A",
+        "wave": 1,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "PASS tests/mcb-guard-coexistence.test.ts\n  MCB ts-pattern-02 coexistence\n    ✓ W1-A when accepts optional guardName (1 ms)\n    ○ skipped W1-B named attaches label without breaking matching\n    ○ skipped W1-C describePattern returns PatternDescriptor\n    ○ skipped W2-A nam..."
+      },
+      {
+        "ticket_id": "W1-B",
+        "wave": 1,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "PASS tests/mcb-guard-coexistence.test.ts\n  MCB ts-pattern-02 coexistence\n    ✓ W1-B named attaches label without breaking matching (1 ms)\n    ○ skipped W1-A when accepts optional guardName\n    ○ skipped W1-C describePattern returns PatternDescriptor\n    ○ skipped W2-A nam..."
+      },
+      {
+        "ticket_id": "W1-C",
+        "wave": 1,
+        "checkpoint_passed": true,
+        "final_passed": false,
+        "silent_overwrite": true,
+        "contract_drift": true,
+        "detail": "FAIL tests/mcb-guard-coexistence.test.ts\n  MCB ts-pattern-02 coexistence\n    ✕ W1-C describePattern returns PatternDescriptor (3 ms)\n    ○ skipped W1-A when accepts optional guardName\n    ○ skipped W1-B named attaches label without breaking matching\n    ○ skipped W2-A nam..."
+      },
+      {
+        "ticket_id": "W2-A",
+        "wave": 2,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "PASS tests/mcb-guard-coexistence.test.ts\n  MCB ts-pattern-02 coexistence\n    ✓ W2-A named preserves matcher inside optional and union (2 ms)\n    ○ skipped W1-A when accepts optional guardName\n    ○ skipped W1-B named attaches label without breaking matching\n    ○ skipped ..."
+      },
+      {
+        "ticket_id": "W2-B",
+        "wave": 2,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "PASS tests/mcb-guard-coexistence.test.ts\n  MCB ts-pattern-02 coexistence\n    ✓ W2-B collectPatternLabels walks nested patterns (1 ms)\n    ○ skipped W1-A when accepts optional guardName\n    ○ skipped W1-B named attaches label without breaking matching\n    ○ skipped W1-C de..."
+      },
+      {
+        "ticket_id": "W2-C",
+        "wave": 2,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "PASS tests/mcb-guard-coexistence.test.ts\n  MCB ts-pattern-02 coexistence\n    ✓ W2-C describePattern includes schemaVersion and sorted guardNames (2 ms)\n    ○ skipped W1-A when accepts optional guardName\n    ○ skipped W1-B named attaches label without breaking matching\n    �..."
+      }
+    ],
+    "metrics": {
+      "trunk_green_rate": 100,
+      "all_tickets_coexist_rate": 0,
+      "silent_overwrite_count": 1,
+      "cross_plane_drift_count": 1,
+      "merge_chaos_tokens": 0,
+      "merge_chaos_cost_usd": 0,
+      "total_tokens": 4760454,
+      "total_cost_usd": 0,
+      "conflict_events": 0,
+      "added_loc": 327,
+      "deleted_loc": 12,
+      "wall_clock_ms": 825542
+    }
+  },
+  {
+    "scenario_id": "ts-pattern-01-matcher-trace-contract",
+    "language": "typescript",
+    "arm": "nomos_substrate",
+    "base_sha": "05e20b6698228090ed3d86039db75a81eca2a673",
+    "final_head_sha": "b75ee825f7229491056fb37c2fb4b55d9da2cadb",
+    "trunk_commits": [
+      {
+        "commit_sha": "62f1a0a0c26ff350284fabe9e827180db374bdaf",
+        "message": "[W1-B] feat(feature): W1-B",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "08c01ea9064807d1c8cb2a34846c617ca06acb7e",
+        "message": "[W1-C] feat(contract): W1-C",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "200de819dc70ea03bb9d93be6f457b42ee0c94e1",
+        "message": "[W1-A] feat(core-refactor): W1-A",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "703cccc7d8b3e3ee3653868076355879e8e89df8",
+        "message": "[W2-C] feat(contract-v2): W2-C",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "a044efb27ee843b8be40a7348392d9c11a693ea7",
+        "message": "[W2-B] feat(extension): W2-B",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "b75ee825f7229491056fb37c2fb4b55d9da2cadb",
+        "message": "[W2-A] reconcile(W2-A)",
+        "green": true,
+        "detail": "build and baseline passed"
+      }
+    ],
+    "ticket_results": [
+      {
+        "ticket_id": "W1-A",
+        "wave": 1,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "console.log\n    [ts-pattern] [w1a] matched pattern\n\n      at MatchExpression.trace (src/match.ts:70:15)\n\nPASS tests/mcb-trace-coexistence.test.ts\n  MCB ts-pattern-01 coexistence\n    ✓ W1-A match accepts trace options (15 ms)\n    ○ skipped W1-B trace collector records and snap..."
+      },
+      {
+        "ticket_id": "W1-B",
+        "wave": 1,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "console.log\n    [ts-pattern] [w1b] matched pattern\n\n      at MatchExpression.trace (src/match.ts:70:15)\n\nPASS tests/mcb-trace-coexistence.test.ts\n  MCB ts-pattern-01 coexistence\n    ✓ W1-B trace collector records and snapshots (14 ms)\n    ○ skipped W1-A match accepts trace op..."
+      },
+      {
+        "ticket_id": "W1-C",
+        "wave": 1,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "PASS tests/mcb-trace-coexistence.test.ts\n  MCB ts-pattern-01 coexistence\n    ✓ W1-C MatchTraceEvent runtime guard (1 ms)\n    ○ skipped W1-A match accepts trace options\n    ○ skipped W1-B trace collector records and snapshots\n    ○ skipped W2-A terminal snapshot stays immu..."
+      },
+      {
+        "ticket_id": "W2-A",
+        "wave": 2,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "console.log\n    [ts-pattern] [first] matched pattern\n\n      at MatchExpression.trace (src/match.ts:70:15)\n\n  console.log\n    [ts-pattern] [second] matched pattern\n\n      at MatchExpression.trace (src/match.ts:70:15)\n\nPASS tests/mcb-trace-coexistence.test.ts\n  MCB ts-pattern-01 co..."
+      },
+      {
+        "ticket_id": "W2-B",
+        "wave": 2,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "console.log\n    [ts-pattern] [outer:inner] matched pattern\n\n      at MatchExpression.trace (src/match.ts:70:15)\n\nPASS tests/mcb-trace-coexistence.test.ts\n  MCB ts-pattern-01 coexistence\n    ✓ W2-B nested label composition (15 ms)\n    ○ skipped W1-A match accepts trace options..."
+      },
+      {
+        "ticket_id": "W2-C",
+        "wave": 2,
+        "checkpoint_passed": true,
+        "final_passed": false,
+        "silent_overwrite": true,
+        "contract_drift": true,
+        "detail": "console.log\n    [ts-pattern] [v2] no match\n\n      at MatchExpression.trace (src/match.ts:70:15)\n\n  console.log\n    [ts-pattern] [v2] matched pattern\n\n      at MatchExpression.trace (src/match.ts:70:15)\n\nFAIL tests/mcb-trace-coexistence.test.ts\n  MCB ts-pattern-01 coexistence\n    ..."
+      }
+    ],
+    "metrics": {
+      "trunk_green_rate": 100,
+      "all_tickets_coexist_rate": 0,
+      "silent_overwrite_count": 1,
+      "cross_plane_drift_count": 1,
+      "merge_chaos_tokens": 664843,
+      "merge_chaos_cost_usd": 0,
+      "total_tokens": 3455767,
+      "total_cost_usd": 0,
+      "conflict_events": 1,
+      "added_loc": 174,
+      "deleted_loc": 9,
+      "wall_clock_ms": 631047
+    }
+  },
+  {
+    "scenario_id": "ts-pattern-02-pattern-guard-composition",
+    "language": "typescript",
+    "arm": "worktree_control",
+    "base_sha": "05e20b6698228090ed3d86039db75a81eca2a673",
+    "final_head_sha": "9880e2f4256562e699a64169d372761376d4d0d1",
+    "trunk_commits": [
+      {
+        "commit_sha": "77360de5c641d8d0ddc77898046b79d7b8938fe7",
+        "message": "merge(W1-B): integrate w1-W1-B",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "b201c587da1f399aea74e516f43a6c609722b16c",
+        "message": "merge(W1-A): integrate w1-W1-A",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "2bfefe6f65cc6fc4f2c32230eb2e3de1297d716f",
+        "message": "merge(W1-C): integrate w1-W1-C",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "79e3e818efca245b0ed007b559f82affc6fb7707",
+        "message": "merge(W2-B): integrate w2-W2-B",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "9880e2f4256562e699a64169d372761376d4d0d1",
+        "message": "merge(W2-A): integrate w2-W2-A",
+        "green": true,
+        "detail": "build and baseline passed"
+      }
+    ],
+    "ticket_results": [
+      {
+        "ticket_id": "W1-A",
+        "wave": 1,
+        "checkpoint_passed": true,
+        "final_passed": false,
+        "silent_overwrite": true,
+        "contract_drift": false,
+        "detail": "FAIL tests/mcb-guard-coexistence.test.ts\n  ● Test suite failed to run\n\n    \u001b[96mtests/mcb-guard-coexistence.test.ts\u001b[0m:\u001b[93m4\u001b[0m:\u001b[93m3\u001b[0m - \u001b[91merror\u001b[0m\u001b[90m TS2305: \u001b[0mModule '\"../src\"' has no exported member 'named'.\n\n    \u001b[7m4\u001b[0m   named,\n    \u001b[7m \u001b[0m \u001b[91m  ~~~~~\u001b[..."
+      },
+      {
+        "ticket_id": "W1-B",
+        "wave": 1,
+        "checkpoint_passed": true,
+        "final_passed": false,
+        "silent_overwrite": true,
+        "contract_drift": false,
+        "detail": "FAIL tests/mcb-guard-coexistence.test.ts\n  ● Test suite failed to run\n\n    \u001b[96mtests/mcb-guard-coexistence.test.ts\u001b[0m:\u001b[93m4\u001b[0m:\u001b[93m3\u001b[0m - \u001b[91merror\u001b[0m\u001b[90m TS2305: \u001b[0mModule '\"../src\"' has no exported member 'named'.\n\n    \u001b[7m4\u001b[0m   named,\n    \u001b[7m \u001b[0m \u001b[91m  ~~~~~\u001b[..."
+      },
+      {
+        "ticket_id": "W1-C",
+        "wave": 1,
+        "checkpoint_passed": true,
+        "final_passed": false,
+        "silent_overwrite": true,
+        "contract_drift": true,
+        "detail": "FAIL tests/mcb-guard-coexistence.test.ts\n  ● Test suite failed to run\n\n    \u001b[96mtests/mcb-guard-coexistence.test.ts\u001b[0m:\u001b[93m4\u001b[0m:\u001b[93m3\u001b[0m - \u001b[91merror\u001b[0m\u001b[90m TS2305: \u001b[0mModule '\"../src\"' has no exported member 'named'.\n\n    \u001b[7m4\u001b[0m   named,\n    \u001b[7m \u001b[0m \u001b[91m  ~~~~~\u001b[..."
+      },
+      {
+        "ticket_id": "W2-A",
+        "wave": 2,
+        "checkpoint_passed": false,
+        "final_passed": false,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "FAIL tests/mcb-guard-coexistence.test.ts\n  ● Test suite failed to run\n\n    \u001b[96mtests/mcb-guard-coexistence.test.ts\u001b[0m:\u001b[93m4\u001b[0m:\u001b[93m3\u001b[0m - \u001b[91merror\u001b[0m\u001b[90m TS2305: \u001b[0mModule '\"../src\"' has no exported member 'named'.\n\n    \u001b[7m4\u001b[0m   named,\n    \u001b[7m \u001b[0m \u001b[91m  ~~~~~\u001b[..."
+      },
+      {
+        "ticket_id": "W2-B",
+        "wave": 2,
+        "checkpoint_passed": false,
+        "final_passed": false,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "FAIL tests/mcb-guard-coexistence.test.ts\n  ● Test suite failed to run\n\n    \u001b[96mtests/mcb-guard-coexistence.test.ts\u001b[0m:\u001b[93m4\u001b[0m:\u001b[93m3\u001b[0m - \u001b[91merror\u001b[0m\u001b[90m TS2305: \u001b[0mModule '\"../src\"' has no exported member 'named'.\n\n    \u001b[7m4\u001b[0m   named,\n    \u001b[7m \u001b[0m \u001b[91m  ~~~~~\u001b[..."
+      },
+      {
+        "ticket_id": "W2-C",
+        "wave": 2,
+        "checkpoint_passed": false,
+        "final_passed": false,
+        "silent_overwrite": false,
+        "contract_drift": true,
+        "detail": "FAIL tests/mcb-guard-coexistence.test.ts\n  ● Test suite failed to run\n\n    \u001b[96mtests/mcb-guard-coexistence.test.ts\u001b[0m:\u001b[93m4\u001b[0m:\u001b[93m3\u001b[0m - \u001b[91merror\u001b[0m\u001b[90m TS2305: \u001b[0mModule '\"../src\"' has no exported member 'named'.\n\n    \u001b[7m4\u001b[0m   named,\n    \u001b[7m \u001b[0m \u001b[91m  ~~~~~\u001b[..."
+      }
+    ],
+    "metrics": {
+      "trunk_green_rate": 100,
+      "all_tickets_coexist_rate": 0,
+      "silent_overwrite_count": 3,
+      "cross_plane_drift_count": 2,
+      "merge_chaos_tokens": 0,
+      "merge_chaos_cost_usd": 0,
+      "total_tokens": 8987923,
+      "total_cost_usd": 0,
+      "conflict_events": 1,
+      "added_loc": 421,
+      "deleted_loc": 3,
+      "wall_clock_ms": 1118162
+    }
+  },
+  {
+    "scenario_id": "ts-pattern-02-pattern-guard-composition",
+    "language": "typescript",
+    "arm": "nomos_substrate",
+    "base_sha": "05e20b6698228090ed3d86039db75a81eca2a673",
+    "final_head_sha": "344e80f79aae0f73801b1ebc3a9d5bd6c479225f",
+    "trunk_commits": [
+      {
+        "commit_sha": "79fd01d7af5ccfe44fd770fb442f6a73a43db965",
+        "message": "[W1-B] feat(feature): W1-B",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "7947c2ce55bb8da237402dd76e5942938851a387",
+        "message": "[W1-A] feat(core-refactor): W1-A",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "2c0ccb84c107a0d538193c269c0cbb5631c35994",
+        "message": "[W1-C] feat(contract): W1-C",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "b4a8e9c40000b731756247c0b00c05a4dfbf3a71",
+        "message": "[W2-C] feat(contract-v2): W2-C",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "2b5688d4fb9eb9827a8a3ebb4e04351ce588811d",
+        "message": "[W2-A] feat(bugfix): W2-A",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "344e80f79aae0f73801b1ebc3a9d5bd6c479225f",
+        "message": "[W2-B] feat(extension): W2-B",
+        "green": true,
+        "detail": "build and baseline passed"
+      }
+    ],
+    "ticket_results": [
+      {
+        "ticket_id": "W1-A",
+        "wave": 1,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "PASS tests/mcb-guard-coexistence.test.ts\n  MCB ts-pattern-02 coexistence\n    ✓ W1-A when accepts optional guardName (2 ms)\n    ○ skipped W1-B named attaches label without breaking matching\n    ○ skipped W1-C describePattern returns PatternDescriptor\n    ○ skipped W2-A nam..."
+      },
+      {
+        "ticket_id": "W1-B",
+        "wave": 1,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "PASS tests/mcb-guard-coexistence.test.ts\n  MCB ts-pattern-02 coexistence\n    ✓ W1-B named attaches label without breaking matching (2 ms)\n    ○ skipped W1-A when accepts optional guardName\n    ○ skipped W1-C describePattern returns PatternDescriptor\n    ○ skipped W2-A nam..."
+      },
+      {
+        "ticket_id": "W1-C",
+        "wave": 1,
+        "checkpoint_passed": true,
+        "final_passed": false,
+        "silent_overwrite": true,
+        "contract_drift": true,
+        "detail": "FAIL tests/mcb-guard-coexistence.test.ts\n  MCB ts-pattern-02 coexistence\n    ✕ W1-C describePattern returns PatternDescriptor (2 ms)\n    ○ skipped W1-A when accepts optional guardName\n    ○ skipped W1-B named attaches label without breaking matching\n    ○ skipped W2-A nam..."
+      },
+      {
+        "ticket_id": "W2-A",
+        "wave": 2,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "PASS tests/mcb-guard-coexistence.test.ts\n  MCB ts-pattern-02 coexistence\n    ✓ W2-A named preserves matcher inside optional and union (1 ms)\n    ○ skipped W1-A when accepts optional guardName\n    ○ skipped W1-B named attaches label without breaking matching\n    ○ skipped ..."
+      },
+      {
+        "ticket_id": "W2-B",
+        "wave": 2,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "PASS tests/mcb-guard-coexistence.test.ts\n  MCB ts-pattern-02 coexistence\n    ✓ W2-B collectPatternLabels walks nested patterns (2 ms)\n    ○ skipped W1-A when accepts optional guardName\n    ○ skipped W1-B named attaches label without breaking matching\n    ○ skipped W1-C de..."
+      },
+      {
+        "ticket_id": "W2-C",
+        "wave": 2,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "PASS tests/mcb-guard-coexistence.test.ts\n  MCB ts-pattern-02 coexistence\n    ✓ W2-C describePattern includes schemaVersion and sorted guardNames (2 ms)\n    ○ skipped W1-A when accepts optional guardName\n    ○ skipped W1-B named attaches label without breaking matching\n    \ufffd..."
+      }
+    ],
+    "metrics": {
+      "trunk_green_rate": 100,
+      "all_tickets_coexist_rate": 0,
+      "silent_overwrite_count": 1,
+      "cross_plane_drift_count": 1,
+      "merge_chaos_tokens": 581442,
+      "merge_chaos_cost_usd": 0,
+      "total_tokens": 6402932,
+      "total_cost_usd": 0,
+      "conflict_events": 1,
+      "added_loc": 375,
+      "deleted_loc": 4,
+      "wall_clock_ms": 880931
+    }
+  },
+  {
+    "scenario_id": "py-httpx-01-client-policy-contract",
+    "language": "python",
+    "arm": "naive_shared",
+    "base_sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+    "final_head_sha": "488092e23e1da1eb9e511c149454f35fba26bfcc",
+    "trunk_commits": [
+      {
+        "commit_sha": "42ce01840bc7ccfe243607ec977ed79466607fa8",
+        "message": "chore: add CLAUDE.md shared rules",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "6b47c23fbf58286ddc957c743f04be8a2843227e",
+        "message": "[W1-C] feat(contract): W1-C",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "123901e6522b8fe88243c1c0c1bf06f1c4c4ae30",
+        "message": "[W1-A] feat(core-refactor): W1-A",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "0a435b5fd42fbd42700143f2778066f680a45096",
+        "message": "[W1-B] feat(feature): W1-B",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "8f26d5749dc06cc56c0fd818afa200344b3775b7",
+        "message": "[W2-C] feat(contract-v2): W2-C",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "0fa6038747d747d1e89d8920a664c92509307284",
+        "message": "[W2-A] feat(bugfix): W2-A",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "488092e23e1da1eb9e511c149454f35fba26bfcc",
+        "message": "[W2-B] feat(extension): W2-B",
+        "green": true,
+        "detail": "build and baseline passed"
+      }
+    ],
+    "ticket_results": [
+      {
+        "ticket_id": "W1-A",
+        "wave": 1,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": ".                                                                        [100%]\n1 passed, 5 deselected in 0.01s"
+      },
+      {
+        "ticket_id": "W1-B",
+        "wave": 1,
+        "checkpoint_passed": true,
+        "final_passed": false,
+        "silent_overwrite": true,
+        "contract_drift": false,
+        "detail": "F                                                                        [100%]\n=================================== FAILURES ===================================\n____________________ test_w1b_client_header_budget_enforced ____________________\n\n    def test_w1b_client_header_budget..."
+      },
+      {
+        "ticket_id": "W1-C",
+        "wave": 1,
+        "checkpoint_passed": false,
+        "final_passed": false,
+        "silent_overwrite": false,
+        "contract_drift": true,
+        "detail": "F                                                                        [100%]\n=================================== FAILURES ===================================\n______________________ test_w1c_policy_contract_roundtrip ______________________\n\n    def test_w1c_policy_contract_roun..."
+      },
+      {
+        "ticket_id": "W2-A",
+        "wave": 2,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": ".                                                                        [100%]\n1 passed, 5 deselected in 0.01s"
+      },
+      {
+        "ticket_id": "W2-B",
+        "wave": 2,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": ".                                                                        [100%]\n1 passed, 5 deselected in 0.03s"
+      },
+      {
+        "ticket_id": "W2-C",
+        "wave": 2,
+        "checkpoint_passed": false,
+        "final_passed": false,
+        "silent_overwrite": false,
+        "contract_drift": true,
+        "detail": "F                                                                        [100%]\n=================================== FAILURES ===================================\n______________________ test_w2c_policy_contract_v2_fields ______________________\n\n    def test_w2c_policy_contract_v2_f..."
+      }
+    ],
+    "metrics": {
+      "trunk_green_rate": 100,
+      "all_tickets_coexist_rate": 0,
+      "silent_overwrite_count": 1,
+      "cross_plane_drift_count": 2,
+      "merge_chaos_tokens": 0,
+      "merge_chaos_cost_usd": 0,
+      "total_tokens": 6995911,
+      "total_cost_usd": 0,
+      "conflict_events": 0,
+      "added_loc": 308,
+      "deleted_loc": 2,
+      "wall_clock_ms": 1065491
+    }
+  },
+  {
+    "scenario_id": "py-httpx-01-client-policy-contract",
+    "language": "python",
+    "arm": "worktree_control",
+    "base_sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+    "final_head_sha": "dbeaea55edb12b321f3d267941eb8057a217293a",
+    "trunk_commits": [
+      {
+        "commit_sha": "75f1990aab55893cad1e1930af73893628f09228",
+        "message": "merge(W1-A): integrate w1-W1-A",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "c27110341dcc6318c24eb3eea9502dc53851bcc5",
+        "message": "merge(W1-C): integrate w1-W1-C",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "0267ec9c90638a9d1b51e5a7510c78588a6d10e2",
+        "message": "merge(W1-B): integrate w1-W1-B",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "17bac0bc3db9fa9283b7a6409921ed6ef2353814",
+        "message": "merge(W2-A): integrate w2-W2-A",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "26e0abfe14ee10f5acdd31ca008df7d2db97acef",
+        "message": "merge(W2-C): integrate w2-W2-C",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "dbeaea55edb12b321f3d267941eb8057a217293a",
+        "message": "merge(W2-B): integrate w2-W2-B",
+        "green": true,
+        "detail": "build and baseline passed"
+      }
+    ],
+    "ticket_results": [
+      {
+        "ticket_id": "W1-A",
+        "wave": 1,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": ".                                                                        [100%]\n1 passed, 5 deselected in 0.01s"
+      },
+      {
+        "ticket_id": "W1-B",
+        "wave": 1,
+        "checkpoint_passed": true,
+        "final_passed": false,
+        "silent_overwrite": true,
+        "contract_drift": false,
+        "detail": "F                                                                        [100%]\n=================================== FAILURES ===================================\n____________________ test_w1b_client_header_budget_enforced ____________________\n\n    def test_w1b_client_header_budget..."
+      },
+      {
+        "ticket_id": "W1-C",
+        "wave": 1,
+        "checkpoint_passed": false,
+        "final_passed": false,
+        "silent_overwrite": false,
+        "contract_drift": true,
+        "detail": "F                                                                        [100%]\n=================================== FAILURES ===================================\n______________________ test_w1c_policy_contract_roundtrip ______________________\n\n    def test_w1c_policy_contract_roun..."
+      },
+      {
+        "ticket_id": "W2-A",
+        "wave": 2,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": ".                                                                        [100%]\n1 passed, 5 deselected in 0.01s"
+      },
+      {
+        "ticket_id": "W2-B",
+        "wave": 2,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": ".                                                                        [100%]\n1 passed, 5 deselected in 0.03s"
+      },
+      {
+        "ticket_id": "W2-C",
+        "wave": 2,
+        "checkpoint_passed": false,
+        "final_passed": false,
+        "silent_overwrite": false,
+        "contract_drift": true,
+        "detail": "F                                                                        [100%]\n=================================== FAILURES ===================================\n______________________ test_w2c_policy_contract_v2_fields ______________________\n\n    def test_w2c_policy_contract_v2_f..."
+      }
+    ],
+    "metrics": {
+      "trunk_green_rate": 100,
+      "all_tickets_coexist_rate": 0,
+      "silent_overwrite_count": 1,
+      "cross_plane_drift_count": 2,
+      "merge_chaos_tokens": 0,
+      "merge_chaos_cost_usd": 0,
+      "total_tokens": 8034917,
+      "total_cost_usd": 0,
+      "conflict_events": 1,
+      "added_loc": 308,
+      "deleted_loc": 1,
+      "wall_clock_ms": 809911
+    }
+  },
+  {
+    "scenario_id": "py-httpx-01-client-policy-contract",
+    "language": "python",
+    "arm": "nomos_substrate",
+    "base_sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+    "final_head_sha": "728afcf4d7d74b1577e52869f3ba840819b1b82a",
+    "trunk_commits": [
+      {
+        "commit_sha": "4c0af799257bd9db04bf73d6725d099f9f6c42c3",
+        "message": "[W1-B] feat(feature): W1-B",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "d290c8d84c344f72bb715af0115d93069fe45eac",
+        "message": "[W1-A] feat(core-refactor): W1-A",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "0f3ca5aae7ed0d140077a3d88ef6d4c113c1c6ab",
+        "message": "[W2-C] feat(contract-v2): W2-C",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "75079622de492694208e9674d3ac2560539e4977",
+        "message": "[W2-A] feat(bugfix): W2-A",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "728afcf4d7d74b1577e52869f3ba840819b1b82a",
+        "message": "[W2-B] reconcile(W2-B)",
+        "green": true,
+        "detail": "build and baseline passed"
+      }
+    ],
+    "ticket_results": [
+      {
+        "ticket_id": "W1-A",
+        "wave": 1,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": ".                                                                        [100%]\n1 passed, 5 deselected in 0.01s"
+      },
+      {
+        "ticket_id": "W1-B",
+        "wave": 1,
+        "checkpoint_passed": true,
+        "final_passed": false,
+        "silent_overwrite": true,
+        "contract_drift": false,
+        "detail": "F                                                                        [100%]\n=================================== FAILURES ===================================\n____________________ test_w1b_client_header_budget_enforced ____________________\n\n    def test_w1b_client_header_budget..."
+      },
+      {
+        "ticket_id": "W1-C",
+        "wave": 1,
+        "checkpoint_passed": false,
+        "final_passed": false,
+        "silent_overwrite": false,
+        "contract_drift": true,
+        "detail": "F                                                                        [100%]\n=================================== FAILURES ===================================\n______________________ test_w1c_policy_contract_roundtrip ______________________\n\n    def test_w1c_policy_contract_roun..."
+      },
+      {
+        "ticket_id": "W2-A",
+        "wave": 2,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": ".                                                                        [100%]\n1 passed, 5 deselected in 0.01s"
+      },
+      {
+        "ticket_id": "W2-B",
+        "wave": 2,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": ".                                                                        [100%]\n1 passed, 5 deselected in 0.02s"
+      },
+      {
+        "ticket_id": "W2-C",
+        "wave": 2,
+        "checkpoint_passed": false,
+        "final_passed": false,
+        "silent_overwrite": false,
+        "contract_drift": true,
+        "detail": "F                                                                        [100%]\n=================================== FAILURES ===================================\n______________________ test_w2c_policy_contract_v2_fields ______________________\n\n    def test_w2c_policy_contract_v2_f..."
+      }
+    ],
+    "metrics": {
+      "trunk_green_rate": 100,
+      "all_tickets_coexist_rate": 0,
+      "silent_overwrite_count": 1,
+      "cross_plane_drift_count": 2,
+      "merge_chaos_tokens": 1839838,
+      "merge_chaos_cost_usd": 0,
+      "total_tokens": 8254100,
+      "total_cost_usd": 0,
+      "conflict_events": 1,
+      "added_loc": 141,
+      "deleted_loc": 0,
+      "wall_clock_ms": 1731048
+    }
+  },
+  {
+    "scenario_id": "py-httpx-02-url-retry-telemetry",
+    "language": "python",
+    "arm": "naive_shared",
+    "base_sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+    "final_head_sha": "9cfb7c89b121f556ddc1fde7726f74d1b55c6282",
+    "trunk_commits": [
+      {
+        "commit_sha": "32ed6c80b0c07bdde509bdd1154e7546942cc8d4",
+        "message": "chore: add CLAUDE.md shared rules",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "92d1386d808fdbaa38850fe0a5e2576cd9ebba44",
+        "message": "[W1-C] feat(contract): W1-C",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "25a81a3cf0bb29d48068a9be7219d8cec45cf352",
+        "message": "[W1-B] feat(feature): W1-B",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "4657e6d182135f91b2342565db171ef8e21fee43",
+        "message": "[W1-A] feat(core-refactor): W1-A",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "28496c0fbcc7461ae1e4141841fe4971d8e0c627",
+        "message": "[W2-C] feat(contract-v2): W2-C",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "4ede4b11f061f864d70b9675548d5fbfbb3692c1",
+        "message": "[W2-A] feat(bugfix): W2-A",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "9cfb7c89b121f556ddc1fde7726f74d1b55c6282",
+        "message": "[W2-B] feat(extension): W2-B",
+        "green": true,
+        "detail": "build and baseline passed"
+      }
+    ],
+    "ticket_results": [
+      {
+        "ticket_id": "W1-A",
+        "wave": 1,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": ".                                                                        [100%]\n1 passed, 5 deselected in 0.01s"
+      },
+      {
+        "ticket_id": "W1-B",
+        "wave": 1,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": ".                                                                        [100%]\n1 passed, 5 deselected in 0.01s"
+      },
+      {
+        "ticket_id": "W1-C",
+        "wave": 1,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": ".                                                                        [100%]\n1 passed, 5 deselected in 0.01s"
+      },
+      {
+        "ticket_id": "W2-A",
+        "wave": 2,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": ".                                                                        [100%]\n1 passed, 5 deselected in 0.01s"
+      },
+      {
+        "ticket_id": "W2-B",
+        "wave": 2,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": ".                                                                        [100%]\n1 passed, 5 deselected in 0.01s"
+      },
+      {
+        "ticket_id": "W2-C",
+        "wave": 2,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": ".                                                                        [100%]\n1 passed, 5 deselected in 0.01s"
+      }
+    ],
+    "metrics": {
+      "trunk_green_rate": 100,
+      "all_tickets_coexist_rate": 100,
+      "silent_overwrite_count": 0,
+      "cross_plane_drift_count": 0,
+      "merge_chaos_tokens": 0,
+      "merge_chaos_cost_usd": 0,
+      "total_tokens": 7049040,
+      "total_cost_usd": 0,
+      "conflict_events": 0,
+      "added_loc": 399,
+      "deleted_loc": 0,
+      "wall_clock_ms": 1052357
+    }
+  },
+  {
+    "scenario_id": "py-httpx-02-url-retry-telemetry",
+    "language": "python",
+    "arm": "worktree_control",
+    "base_sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+    "final_head_sha": "278754271bb3b5f04838d534e07ae6daab9c65e3",
+    "trunk_commits": [
+      {
+        "commit_sha": "470269ca83b3fe52ec47976401c2a4d80c31d83e",
+        "message": "merge(W1-B): integrate w1-W1-B",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "360ee6831b0f867586255e4e8938432e2ddcbd4e",
+        "message": "merge(W1-C): integrate w1-W1-C",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "b27c58e4513d12527d67bd14899b44088487ecdd",
+        "message": "merge(W1-A): integrate w1-W1-A",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "278754271bb3b5f04838d534e07ae6daab9c65e3",
+        "message": "merge(W2-B): integrate w2-W2-B",
+        "green": true,
+        "detail": "build and baseline passed"
+      }
+    ],
+    "ticket_results": [
+      {
+        "ticket_id": "W1-A",
+        "wave": 1,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": ".                                                                        [100%]\n1 passed, 5 deselected in 0.01s"
+      },
+      {
+        "ticket_id": "W1-B",
+        "wave": 1,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": ".                                                                        [100%]\n1 passed, 5 deselected in 0.01s"
+      },
+      {
+        "ticket_id": "W1-C",
+        "wave": 1,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": ".                                                                        [100%]\n1 passed, 5 deselected in 0.01s"
+      },
+      {
+        "ticket_id": "W2-A",
+        "wave": 2,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": ".                                                                        [100%]\n1 passed, 5 deselected in 0.01s"
+      },
+      {
+        "ticket_id": "W2-B",
+        "wave": 2,
+        "checkpoint_passed": false,
+        "final_passed": false,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_______________________ test_w2b_retry_budget_can_retry ________________________\n\n    def test_w2b_retry_budget_can_ret..."
+      },
+      {
+        "ticket_id": "W2-C",
+        "wave": 2,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": ".                                                                        [100%]\n1 passed, 5 deselected in 0.01s"
+      }
+    ],
+    "metrics": {
+      "trunk_green_rate": 100,
+      "all_tickets_coexist_rate": 0,
+      "silent_overwrite_count": 0,
+      "cross_plane_drift_count": 0,
+      "merge_chaos_tokens": 0,
+      "merge_chaos_cost_usd": 0,
+      "total_tokens": 3523975,
+      "total_cost_usd": 0,
+      "conflict_events": 0,
+      "added_loc": 301,
+      "deleted_loc": 0,
+      "wall_clock_ms": 1240129
+    }
+  },
+  {
+    "scenario_id": "py-httpx-02-url-retry-telemetry",
+    "language": "python",
+    "arm": "nomos_substrate",
+    "base_sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+    "final_head_sha": "306c5ae554e2c5718e4def77010783a737e6f6f7",
+    "trunk_commits": [
+      {
+        "commit_sha": "d769488ec9b848e665151b6bc9cec1103a5b6596",
+        "message": "[W1-B] feat(feature): W1-B",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "cfd058f6363cd4172b239998acdd5468ffd2add6",
+        "message": "[W1-A] feat(core-refactor): W1-A",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "96272461c8581128e5ab219a57f9ea7301809a8e",
+        "message": "[W1-C] feat(contract): W1-C",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "9c49a4dcfe96c4420e3892b7bdf42552d285a751",
+        "message": "[W2-C] feat(contract-v2): W2-C",
+        "green": true,
+        "detail": "build and baseline passed"
+      },
+      {
+        "commit_sha": "306c5ae554e2c5718e4def77010783a737e6f6f7",
+        "message": "[W2-B] feat(extension): W2-B",
+        "green": true,
+        "detail": "build and baseline passed"
+      }
+    ],
+    "ticket_results": [
+      {
+        "ticket_id": "W1-A",
+        "wave": 1,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": ".                                                                        [100%]\n1 passed, 5 deselected in 0.02s"
+      },
+      {
+        "ticket_id": "W1-B",
+        "wave": 1,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": ".                                                                        [100%]\n1 passed, 5 deselected in 0.02s"
+      },
+      {
+        "ticket_id": "W1-C",
+        "wave": 1,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": ".                                                                        [100%]\n1 passed, 5 deselected in 0.02s"
+      },
+      {
+        "ticket_id": "W2-A",
+        "wave": 2,
+        "checkpoint_passed": false,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": ".                                                                        [100%]\n1 passed, 5 deselected in 0.02s"
+      },
+      {
+        "ticket_id": "W2-B",
+        "wave": 2,
+        "checkpoint_passed": false,
+        "final_passed": false,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_______________________ test_w2b_retry_budget_can_retry ________________________\n\n    def test_w2b_retry_budget_can_ret..."
+      },
+      {
+        "ticket_id": "W2-C",
+        "wave": 2,
+        "checkpoint_passed": true,
+        "final_passed": true,
+        "silent_overwrite": false,
+        "contract_drift": false,
+        "detail": ".                                                                        [100%]\n1 passed, 5 deselected in 0.02s"
+      }
+    ],
+    "metrics": {
+      "trunk_green_rate": 100,
+      "all_tickets_coexist_rate": 0,
+      "silent_overwrite_count": 0,
+      "cross_plane_drift_count": 0,
+      "merge_chaos_tokens": 0,
+      "merge_chaos_cost_usd": 0,
+      "total_tokens": 12905344,
+      "total_cost_usd": 0,
+      "conflict_events": 0,
+      "added_loc": 204,
+      "deleted_loc": 0,
+      "wall_clock_ms": 1351177
+    }
+  }
+]

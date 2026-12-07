@@ -1,0 +1,15 @@
+{
+  "dataset": "multiagent-contention-bench@1.0",
+  "agent_name": "nomos-open-core",
+  "model_id": "unsloth/Qwen4-35B-A3B-GGUF (UD-IQ2_S, RTX 4080, -np 1)",
+  "image_set_digest": "sha256:13fdda521c739673036ed3660d3fcc690f569d62967455bfbc0c2c197e084d9e",
+  "total_tasks": 6,
+  "oracle_gated_tasks": 6,
+  "control_job_uuid": "mcb-ctrl-cd470701cfd1",
+  "treatment_job_uuid": "mcb-treat-cd470701cfd1",
+  "pass_rate_pct": 16.67,
+  "debt_free_rate_pct": 16.67,
+  "lift_pp": 0,
+  "receipt_sha256": "cd470701cfd11f45ddd4c1d6e052058b0c1492018fe19f99a72d6e9918d06037",
+  "submit_command": "uv run lb submit https://hub.harborframework.com/jobs/mcb-treat-cd470701cfd1"
+}

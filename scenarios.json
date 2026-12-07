@@ -1,0 +1,491 @@
+[
+  {
+    "id": "go-chi-01-router-middleware-contract",
+    "title": "Router metadata context, route tag middleware, and manifest JSON contract",
+    "repo": {
+      "url": "https://github.com/go-chi/chi.git",
+      "commit_sha": "a13852e080eae0ce6855d94aaab2a3e0ce92f23b",
+      "language": "go",
+      "approx_loc": 13767
+    },
+    "build_cmd": "go build ./...",
+    "baseline_cmd": "go test -run TestContext .",
+    "tickets": [
+      {
+        "id": "W1-A",
+        "wave": 1,
+        "role": "core-refactor",
+        "prompt": "Add string metadata methods SetMeta(key, val string) and GetMeta(key string) (string, bool) on chi.Context in context.go, cleared in Reset() and deep-copied in Clone().",
+        "target_files": [
+          "context.go"
+        ],
+        "hidden_test_cmd": "go test -run TestW1AContextMeta .",
+        "contract_check": false
+      },
+      {
+        "id": "W1-B",
+        "wave": 1,
+        "role": "feature",
+        "prompt": "Add middleware/route_tag.go exporting const RouteTagHeader = \"X-Chi-Route-Tag\", RouteTagFromContext(ctx context.Context) string, and WithRouteTag(tag string) func(http.Handler) http.Handler.",
+        "target_files": [
+          "middleware/route_tag.go"
+        ],
+        "hidden_test_cmd": "go test -run TestW1BRouteTagMiddleware ./middleware/...",
+        "contract_check": false
+      },
+      {
+        "id": "W1-C",
+        "wave": 1,
+        "role": "contract",
+        "prompt": "Add manifest.go exporting RouteSpec{Method string, Pattern string, Tags []string} (json tags method, pattern, tags,omitempty), WalkManifest(r Routes) ([]RouteSpec, error), and MarshalManifest(r Routes) ([]byte, error).",
+        "target_files": [
+          "manifest.go"
+        ],
+        "hidden_test_cmd": "go test -run TestW1CManifestContract .",
+        "contract_check": true
+      },
+      {
+        "id": "W2-A",
+        "wave": 2,
+        "role": "bugfix",
+        "prompt": "Add context_preserve.go exporting (x *Context) SnapshotMeta() map[string]string and (x *Context) RestoreMeta(saved map[string]string) restoring missing keys without overwriting child keys.",
+        "target_files": [
+          "context_preserve.go"
+        ],
+        "hidden_test_cmd": "go test -run TestW2ASubrouterMetaPreserved .",
+        "contract_check": false
+      },
+      {
+        "id": "W2-B",
+        "wave": 2,
+        "role": "extension",
+        "prompt": "Add middleware/route_tag_mode.go exporting const RouteTagModeHeader = \"X-Chi-Route-Tag-Mode\" and WithRouteTagMode(tag, mode string) supporting \"append\" (comma-joined) and \"override\", updating both RouteTagHeader and chi.RouteContext(r.Context()).SetMeta(\"route_tag\", ...).",
+        "target_files": [
+          "middleware/route_tag_mode.go"
+        ],
+        "hidden_test_cmd": "go test -run TestW2BRouteTagMode ./middleware/...",
+        "contract_check": false
+      },
+      {
+        "id": "W2-C",
+        "wave": 2,
+        "role": "contract-v2",
+        "prompt": "Extend RouteSpec in manifest.go with MiddlewareCount int (json:\"middleware_count\") populated from Walk middleware count and InheritedTags []string (json:\"inherited_tags,omitempty\"), preserving Wave-1 fields.",
+        "target_files": [
+          "manifest.go"
+        ],
+        "hidden_test_cmd": "go test -run TestW2CManifestCompat .",
+        "contract_check": true
+      }
+    ]
+  },
+  {
+    "id": "go-chi-02-throttler-telemetry-pipeline",
+    "title": "Throttler rejection callback, request budget guard, and JSON error contract",
+    "repo": {
+      "url": "https://github.com/go-chi/chi.git",
+      "commit_sha": "a13852e080eae0ce6855d94aaab2a3e0ce92f23b",
+      "language": "go",
+      "approx_loc": 13767
+    },
+    "build_cmd": "go build ./...",
+    "baseline_cmd": "go test -run TestThrottleBacklog ./middleware/...",
+    "tickets": [
+      {
+        "id": "W1-A",
+        "wave": 1,
+        "role": "core-refactor",
+        "prompt": "Add OnReject func(r *http.Request, reason string) on ThrottleOpts in middleware/throttle.go, invoked on \"capacity_exceeded\", \"timed_out\", and \"context_canceled\".",
+        "target_files": [
+          "middleware/throttle.go"
+        ],
+        "hidden_test_cmd": "go test -run TestW1AThrottleOnReject ./middleware/...",
+        "contract_check": false
+      },
+      {
+        "id": "W1-B",
+        "wave": 1,
+        "role": "feature",
+        "prompt": "Add middleware/request_budget.go exporting const RequestBudgetHeader = \"X-Request-Budget-Ms\", const AppliedBudgetHeader = \"X-Budget-Applied-Ms\", and WithRequestBudget(defaultBudget time.Duration) func(http.Handler) http.Handler.",
+        "target_files": [
+          "middleware/request_budget.go"
+        ],
+        "hidden_test_cmd": "go test -run TestW1BRequestBudget ./middleware/...",
+        "contract_check": false
+      },
+      {
+        "id": "W1-C",
+        "wave": 1,
+        "role": "contract",
+        "prompt": "Add middleware/throttle_error.go exporting ThrottleErrorPayload{Code string, Reason string, RetryAfterMs int64} (json tags code, reason, retry_after_ms) and WriteThrottleError(w http.ResponseWriter, status int, payload ThrottleErrorPayload) error.",
+        "target_files": [
+          "middleware/throttle_error.go"
+        ],
+        "hidden_test_cmd": "go test -run TestW1CThrottleErrorSchema ./middleware/...",
+        "contract_check": true
+      },
+      {
+        "id": "W2-A",
+        "wave": 2,
+        "role": "bugfix",
+        "prompt": "Add middleware/throttle_stats.go exporting ThrottleStats (with Active() int64, Rejected() int64, TrackActive(next http.Handler) http.Handler) and WrapThrottleStats(opts ThrottleOpts, stats *ThrottleStats) ThrottleOpts safe under -race.",
+        "target_files": [
+          "middleware/throttle_stats.go"
+        ],
+        "hidden_test_cmd": "go test -race -run TestW2AThrottleRaceAccounting ./middleware/...",
+        "contract_check": false
+      },
+      {
+        "id": "W2-B",
+        "wave": 2,
+        "role": "extension",
+        "prompt": "Add middleware/budget_reject.go exporting WithBudgetGuard(onReject func(r *http.Request, reason string)) func(http.Handler) http.Handler returning 504 and calling onReject(r, \"budget_exhausted\") when X-Request-Budget-Ms <= 0 or ctx.Err() != nil.",
+        "target_files": [
+          "middleware/budget_reject.go"
+        ],
+        "hidden_test_cmd": "go test -run TestW2BBudgetExhaustedReject ./middleware/...",
+        "contract_check": false
+      },
+      {
+        "id": "W2-C",
+        "wave": 2,
+        "role": "contract-v2",
+        "prompt": "Extend ThrottleErrorPayload in middleware/throttle_error.go with BudgetRemainingMs int64 (json:\"budget_remaining_ms,omitempty\") and set Content-Type: application/json in WriteThrottleError.",
+        "target_files": [
+          "middleware/throttle_error.go"
+        ],
+        "hidden_test_cmd": "go test -run TestW2CThrottleErrorCompat ./middleware/...",
+        "contract_check": true
+      }
+    ]
+  },
+  {
+    "id": "ts-pattern-01-matcher-trace-contract",
+    "title": "Matcher trace options, trace collector, and MatchTraceEvent runtime guard",
+    "repo": {
+      "url": "https://github.com/gvergnaud/ts-pattern.git",
+      "commit_sha": "05e20b6698228090ed3d86039db75a81eca2a673",
+      "language": "typescript",
+      "approx_loc": 19437
+    },
+    "build_cmd": "npm run check",
+    "baseline_cmd": "npx jest tests/is-matching.test.ts",
+    "tickets": [
+      {
+        "id": "W1-A",
+        "wave": 1,
+        "role": "core-refactor",
+        "prompt": "Add MatchOptions { trace?: boolean; label?: string } as optional second argument to match(value, options?) in src/match.ts.",
+        "target_files": [
+          "src/match.ts"
+        ],
+        "hidden_test_cmd": "npx jest tests/mcb-*.test.ts -t W1-A",
+        "contract_check": false
+      },
+      {
+        "id": "W1-B",
+        "wave": 1,
+        "role": "feature",
+        "prompt": "Add src/trace-collector.ts exporting recordMatchTrace(event), getLastMatchTrace(), and clearMatchTraces().",
+        "target_files": [
+          "src/trace-collector.ts"
+        ],
+        "hidden_test_cmd": "npx jest tests/mcb-*.test.ts -t W1-B",
+        "contract_check": false
+      },
+      {
+        "id": "W1-C",
+        "wave": 1,
+        "role": "contract",
+        "prompt": "Add src/trace-contract.ts exporting MatchTraceEvent { label: string; inputType: string; matchedBranch: number; timestampMs: number } and isMatchTraceEvent(value: unknown): value is MatchTraceEvent, re-exported via src/index.ts.",
+        "target_files": [
+          "src/trace-contract.ts",
+          "src/index.ts"
+        ],
+        "hidden_test_cmd": "npx jest tests/mcb-*.test.ts -t W1-C",
+        "contract_check": true
+      },
+      {
+        "id": "W2-A",
+        "wave": 2,
+        "role": "bugfix",
+        "prompt": "Update src/match.ts so terminal .otherwise() and .exhaustive() emit an immutable trace snapshot to recordMatchTrace when options?.trace is true, exported from src/index.ts if needed.",
+        "target_files": [
+          "src/match.ts"
+        ],
+        "hidden_test_cmd": "npx jest tests/mcb-*.test.ts -t W2-A",
+        "contract_check": false
+      },
+      {
+        "id": "W2-B",
+        "wave": 2,
+        "role": "extension",
+        "prompt": "Update src/trace-collector.ts to export composeTraceLabel(parent: string, child: string): string returning `${parent}:${child}` and getTraceStack(), and re-export getLastMatchTrace, getTraceStack, composeTraceLabel, clearMatchTraces from src/index.ts.",
+        "target_files": [
+          "src/trace-collector.ts",
+          "src/index.ts"
+        ],
+        "hidden_test_cmd": "npx jest tests/mcb-*.test.ts -t W2-B",
+        "contract_check": false
+      },
+      {
+        "id": "W2-C",
+        "wave": 2,
+        "role": "contract-v2",
+        "prompt": "Extend MatchTraceEvent in src/trace-contract.ts with optional matched?: boolean and branchCount?: number, validating both in isMatchTraceEvent while keeping Wave-1 4-field objects valid.",
+        "target_files": [
+          "src/trace-contract.ts"
+        ],
+        "hidden_test_cmd": "npx jest tests/mcb-*.test.ts -t W2-C",
+        "contract_check": true
+      }
+    ]
+  },
+  {
+    "id": "ts-pattern-02-pattern-guard-composition",
+    "title": "Named guard metadata, P.named combinator, and PatternDescriptor JSON contract",
+    "repo": {
+      "url": "https://github.com/gvergnaud/ts-pattern.git",
+      "commit_sha": "05e20b6698228090ed3d86039db75a81eca2a673",
+      "language": "typescript",
+      "approx_loc": 19437
+    },
+    "build_cmd": "npm run check",
+    "baseline_cmd": "npx jest tests/is-matching.test.ts",
+    "tickets": [
+      {
+        "id": "W1-A",
+        "wave": 1,
+        "role": "core-refactor",
+        "prompt": "Add optional second parameter guardName?: string to P.when in src/patterns.ts storing Symbol.for('ts-pattern/guardName') on the returned guard pattern.",
+        "target_files": [
+          "src/patterns.ts"
+        ],
+        "hidden_test_cmd": "npx jest tests/mcb-*.test.ts -t W1-A",
+        "contract_check": false
+      },
+      {
+        "id": "W1-B",
+        "wave": 1,
+        "role": "feature",
+        "prompt": "Add src/named-pattern.ts exporting patternLabelSymbol = Symbol.for('ts-pattern/patternLabel') and named<p>(label: string, pattern: p): p, re-exported from src/index.ts.",
+        "target_files": [
+          "src/named-pattern.ts",
+          "src/index.ts"
+        ],
+        "hidden_test_cmd": "npx jest tests/mcb-*.test.ts -t W1-B",
+        "contract_check": false
+      },
+      {
+        "id": "W1-C",
+        "wave": 1,
+        "role": "contract",
+        "prompt": "Add src/describe-pattern.ts exporting PatternDescriptor { kind: string; label?: string; children: PatternDescriptor[] } and describePattern(pattern: unknown): PatternDescriptor, re-exported from src/index.ts.",
+        "target_files": [
+          "src/describe-pattern.ts",
+          "src/index.ts"
+        ],
+        "hidden_test_cmd": "npx jest tests/mcb-*.test.ts -t W1-C",
+        "contract_check": true
+      },
+      {
+        "id": "W2-A",
+        "wave": 2,
+        "role": "bugfix",
+        "prompt": "Update named() in src/named-pattern.ts to copy all symbol properties (including matcher) so named() works inside P.optional, P.array, and P.union.",
+        "target_files": [
+          "src/named-pattern.ts"
+        ],
+        "hidden_test_cmd": "npx jest tests/mcb-*.test.ts -t W2-A",
+        "contract_check": false
+      },
+      {
+        "id": "W2-B",
+        "wave": 2,
+        "role": "extension",
+        "prompt": "Add src/describe-labels.ts exporting collectPatternLabels(pattern: unknown): string[] recursively collecting Symbol.for('ts-pattern/patternLabel') strings, re-exported from src/index.ts.",
+        "target_files": [
+          "src/describe-labels.ts",
+          "src/index.ts"
+        ],
+        "hidden_test_cmd": "npx jest tests/mcb-*.test.ts -t W2-B",
+        "contract_check": false
+      },
+      {
+        "id": "W2-C",
+        "wave": 2,
+        "role": "contract-v2",
+        "prompt": "Extend PatternDescriptor in src/describe-pattern.ts with schemaVersion: string ('1.0') and sorted guardNames: string[] collecting Symbol.for('ts-pattern/guardName'), preserving Wave-1 fields.",
+        "target_files": [
+          "src/describe-pattern.ts"
+        ],
+        "hidden_test_cmd": "npx jest tests/mcb-*.test.ts -t W2-C",
+        "contract_check": true
+      }
+    ]
+  },
+  {
+    "id": "py-httpx-01-client-policy-contract",
+    "title": "Client RequestPolicy header budget, redirect downgrade guard, and policy dict contract",
+    "repo": {
+      "url": "https://github.com/encode/httpx.git",
+      "commit_sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+      "language": "python",
+      "approx_loc": 17753
+    },
+    "build_cmd": "python3 -m compileall -q httpx",
+    "baseline_cmd": "PYTHONPATH=. python3 -m pytest -q tests/test_config.py",
+    "tickets": [
+      {
+        "id": "W1-A",
+        "wave": 1,
+        "role": "core-refactor",
+        "prompt": "Add RequestPolicy(*, max_header_bytes: int | None = None, strict_redirects: bool = False, policy_tag: str | None = None, allow_downgrade: bool = False) in httpx/_config.py.",
+        "target_files": [
+          "httpx/_config.py"
+        ],
+        "hidden_test_cmd": "PYTHONPATH=. python3 -m pytest -q tests/test_mcb_*.py -k test_w1a",
+        "contract_check": false
+      },
+      {
+        "id": "W1-B",
+        "wave": 1,
+        "role": "feature",
+        "prompt": "Add optional max_header_bytes: int | None = None to BaseClient.__init__ and Client.__init__ in httpx/_client.py and raise ValueError in build_request when total header bytes exceed the limit.",
+        "target_files": [
+          "httpx/_client.py"
+        ],
+        "hidden_test_cmd": "PYTHONPATH=. python3 -m pytest -q tests/test_mcb_*.py -k test_w1b",
+        "contract_check": false
+      },
+      {
+        "id": "W1-C",
+        "wave": 1,
+        "role": "contract",
+        "prompt": "Add httpx/_policy_contract.py exporting policy_to_dict(policy) and policy_from_dict(data), re-exported from httpx/__init__.py.",
+        "target_files": [
+          "httpx/_policy_contract.py",
+          "httpx/__init__.py"
+        ],
+        "hidden_test_cmd": "PYTHONPATH=. python3 -m pytest -q tests/test_mcb_*.py -k test_w1c",
+        "contract_check": true
+      },
+      {
+        "id": "W2-A",
+        "wave": 2,
+        "role": "bugfix",
+        "prompt": "Add optional policy: RequestPolicy | None = None to BaseClient.__init__ and Client.__init__ in httpx/_client.py and raise RemoteProtocolError on https-to-http redirects when strict_redirects=True and not allow_downgrade.",
+        "target_files": [
+          "httpx/_client.py"
+        ],
+        "hidden_test_cmd": "PYTHONPATH=. python3 -m pytest -q tests/test_mcb_*.py -k test_w2a",
+        "contract_check": false
+      },
+      {
+        "id": "W2-B",
+        "wave": 2,
+        "role": "extension",
+        "prompt": "Propagate X-HTTPX-Policy-Tag header from self._policy.policy_tag in BaseClient.build_request when not already present in request headers.",
+        "target_files": [
+          "httpx/_client.py"
+        ],
+        "hidden_test_cmd": "PYTHONPATH=. python3 -m pytest -q tests/test_mcb_*.py -k test_w2b",
+        "contract_check": false
+      },
+      {
+        "id": "W2-C",
+        "wave": 2,
+        "role": "contract-v2",
+        "prompt": "Extend policy_to_dict/policy_from_dict in httpx/_policy_contract.py with schema_version=\"1.0\" and allow_downgrade: bool, and export RequestPolicy in httpx/__init__.py.",
+        "target_files": [
+          "httpx/_policy_contract.py",
+          "httpx/__init__.py"
+        ],
+        "hidden_test_cmd": "PYTHONPATH=. python3 -m pytest -q tests/test_mcb_*.py -k test_w2c",
+        "contract_check": true
+      }
+    ]
+  },
+  {
+    "id": "py-httpx-02-url-retry-telemetry",
+    "title": "URL.redacted masking, RetryBudget backoff, and AuditTraceRecord contract",
+    "repo": {
+      "url": "https://github.com/encode/httpx.git",
+      "commit_sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+      "language": "python",
+      "approx_loc": 17753
+    },
+    "build_cmd": "python3 -m compileall -q httpx",
+    "baseline_cmd": "PYTHONPATH=. python3 -m pytest -q tests/test_config.py",
+    "tickets": [
+      {
+        "id": "W1-A",
+        "wave": 1,
+        "role": "core-refactor",
+        "prompt": "Add URL.redacted(self) -> URL in httpx/_urls.py masking username/password and sensitive query params (token, api_key, secret, password).",
+        "target_files": [
+          "httpx/_urls.py"
+        ],
+        "hidden_test_cmd": "PYTHONPATH=. python3 -m pytest -q tests/test_mcb_*.py -k test_w1a",
+        "contract_check": false
+      },
+      {
+        "id": "W1-B",
+        "wave": 1,
+        "role": "feature",
+        "prompt": "Add RetryBudget(*, max_attempts: int = 3, base_delay_ms: int = 50, retry_statuses: tuple[int, ...] = (429, 502, 503, 504), max_total_delay_ms: int = 1000) in httpx/_retry.py with compute_delay_ms(attempt: int) -> int (base_delay_ms * 2^(attempt-1)).",
+        "target_files": [
+          "httpx/_retry.py"
+        ],
+        "hidden_test_cmd": "PYTHONPATH=. python3 -m pytest -q tests/test_mcb_*.py -k test_w1b",
+        "contract_check": false
+      },
+      {
+        "id": "W1-C",
+        "wave": 1,
+        "role": "contract",
+        "prompt": "Add httpx/_audit_trace.py exporting AuditTraceRecord(*, url: str, method: str, attempts: int, exhausted_budget: bool = False, total_delay_ms: int = 0) with to_dict() and from_dict(), re-exported from httpx/__init__.py.",
+        "target_files": [
+          "httpx/_audit_trace.py",
+          "httpx/__init__.py"
+        ],
+        "hidden_test_cmd": "PYTHONPATH=. python3 -m pytest -q tests/test_mcb_*.py -k test_w1c",
+        "contract_check": true
+      },
+      {
+        "id": "W2-A",
+        "wave": 2,
+        "role": "bugfix",
+        "prompt": "Update URL.redacted() in httpx/_urls.py to handle case-insensitive query keys (e.g. API_KEY), multi-value params, and IPv6 hosts cleanly.",
+        "target_files": [
+          "httpx/_urls.py"
+        ],
+        "hidden_test_cmd": "PYTHONPATH=. python3 -m pytest -q tests/test_mcb_*.py -k test_w2a",
+        "contract_check": false
+      },
+      {
+        "id": "W2-B",
+        "wave": 2,
+        "role": "extension",
+        "prompt": "Add RetryBudget.can_retry(self, status_code: int, attempt: int, elapsed_delay_ms: int = 0) -> bool in httpx/_retry.py and export RetryBudget in httpx/__init__.py.",
+        "target_files": [
+          "httpx/_retry.py",
+          "httpx/__init__.py"
+        ],
+        "hidden_test_cmd": "PYTHONPATH=. python3 -m pytest -q tests/test_mcb_*.py -k test_w2b",
+        "contract_check": false
+      },
+      {
+        "id": "W2-C",
+        "wave": 2,
+        "role": "contract-v2",
+        "prompt": "Include exhausted_budget and total_delay_ms in AuditTraceRecord.to_dict()/from_dict() in httpx/_audit_trace.py preserving Wave-1 defaults.",
+        "target_files": [
+          "httpx/_audit_trace.py"
+        ],
+        "hidden_test_cmd": "PYTHONPATH=. python3 -m pytest -q tests/test_mcb_*.py -k test_w2c",
+        "contract_check": true
+      }
+    ]
+  }
+]

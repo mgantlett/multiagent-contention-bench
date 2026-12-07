@@ -1,0 +1,61 @@
+diff --git a/src/match.ts b/src/match.ts
+index 340682d..c1b06fc 100644
+--- a/src/match.ts
++++ b/src/match.ts
+@@ -29,10 +29,16 @@ const unmatched: MatchState<never> = {
+  *    .exhaustive();
+  *
+  */
++export interface MatchOptions {
++  trace?: boolean;
++  label?: string;
++}
++
+ export function match<const input, output = symbols.unset>(
+-  value: input
++  value: input,
++  options?: MatchOptions
+ ): Match<input, output> {
+-  return new MatchExpression(value, unmatched) as any;
++  return new MatchExpression(value, unmatched, options) as any;
+ }
+ 
+ /**
+@@ -45,7 +51,16 @@ export function match<const input, output = symbols.unset>(
+  * can be found in src/types/Match.ts.
+  */
+ class MatchExpression<input, output> {
+-  constructor(private input: input, private state: MatchState<output>) {}
++  private branchCount = 0;
++
++  constructor(
++    private input: input,
++    private state: MatchState<output>,
++    private options?: MatchOptions,
++    branchCount = 0
++  ) {
++    this.branchCount = branchCount;
++  }
+ 
+   with(...args: any[]): MatchExpression<input, output> {
+     if (this.state.matched) return this;
+@@ -88,7 +103,7 @@ class MatchExpression<input, output> {
+         }
+       : unmatched;
+ 
+-    return new MatchExpression(this.input, state);
++    return new MatchExpression(this.input, state, this.options, this.branchCount + 1);
+   }
+ 
+   when(
+@@ -103,7 +118,9 @@ class MatchExpression<input, output> {
+       this.input,
+       matched
+         ? { matched: true, value: handler(this.input, this.input) }
+-        : unmatched
++        : unmatched,
++      this.options,
++      this.branchCount + 1
+     );
+   }
+ 

@@ -1,0 +1,17 @@
+diff --git a/tests/test_mcb_w2b.py b/tests/test_mcb_w2b.py
+new file mode 100644
+index 0000000..2f12c3f
+--- /dev/null
++++ b/tests/test_mcb_w2b.py
+@@ -0,0 +1,11 @@
++import httpx
++from httpx._config import RequestPolicy
++
++
++def test_w2b_policy_tag_header_propagated_without_override():
++    client = httpx.Client()
++    client._policy = RequestPolicy(policy_tag="svc-alpha")
++    req1 = client.build_request("GET", "https://example.com")
++    assert req1.headers["X-HTTPX-Policy-Tag"] == "svc-alpha"
++    req2 = client.build_request("GET", "https://example.com", headers={"X-HTTPX-Policy-Tag": "override"})
++    assert req2.headers["X-HTTPX-Policy-Tag"] == "override"

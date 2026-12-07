@@ -1,0 +1,50 @@
+diff --git a/httpx/__init__.py b/httpx/__init__.py
+index 6322504..dc82b9f 100644
+--- a/httpx/__init__.py
++++ b/httpx/__init__.py
+@@ -6,6 +6,7 @@ from ._config import *
+ from ._content import *
+ from ._exceptions import *
+ from ._models import *
++from ._policy_contract import *
+ from ._status_codes import *
+ from ._transports import *
+ from ._types import *
+@@ -80,6 +81,8 @@ __all__ = [
+     "Request",
+     "RequestError",
+     "RequestNotRead",
++    "policy_from_dict",
++    "policy_to_dict",
+     "Response",
+     "ResponseNotRead",
+     "stream",
+diff --git a/httpx/_policy_contract.py b/httpx/_policy_contract.py
+new file mode 100644
+index 0000000..74c1f53
+--- /dev/null
++++ b/httpx/_policy_contract.py
+@@ -0,0 +1,23 @@
++from types import SimpleNamespace
++
++
++def policy_to_dict(policy: object) -> dict[str, object]:
++    return {
++        "max_header_bytes": getattr(policy, "max_header_bytes", None),
++        "strict_redirects": bool(getattr(policy, "strict_redirects", False)),
++        "policy_tag": getattr(policy, "policy_tag", None),
++    }
++
++
++def policy_from_dict(data: dict[str, object]) -> object:
++    max_hb = data.get("max_header_bytes")
++    if max_hb is not None and not isinstance(max_hb, int):
++        raise ValueError("max_header_bytes must be int or None")
++    tag = data.get("policy_tag")
++    if tag is not None and not isinstance(tag, str):
++        raise ValueError("policy_tag must be str or None")
++    return SimpleNamespace(
++        max_header_bytes=max_hb,
++        strict_redirects=bool(data.get("strict_redirects", False)),
++        policy_tag=tag,
++    )

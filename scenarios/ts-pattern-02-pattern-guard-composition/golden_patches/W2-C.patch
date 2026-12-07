@@ -1,0 +1,38 @@
+diff --git a/src/describe-pattern.ts b/src/describe-pattern.ts
+index 381ea7d..8d08209 100644
+--- a/src/describe-pattern.ts
++++ b/src/describe-pattern.ts
+@@ -1,14 +1,31 @@
+ export interface PatternDescriptor {
++  schemaVersion: string;
+   kind: string;
+   label?: string;
++  guardNames: string[];
+   children: PatternDescriptor[];
+ }
+ 
++function collectGuardNames(pattern: unknown, out: Set<string>): void {
++  if (typeof pattern !== 'object' || pattern === null) return;
++  const rec = pattern as Record<symbol | string, unknown>;
++  const gn = rec[Symbol.for('ts-pattern/guardName')];
++  if (typeof gn === 'string') out.add(gn);
++  if (Array.isArray(pattern)) {
++    pattern.forEach((c) => collectGuardNames(c, out));
++    return;
++  }
++  Object.values(rec).forEach((v) => collectGuardNames(v, out));
++}
++
+ export function describePattern(pattern: unknown): PatternDescriptor {
++  const guards = new Set<string>();
++  collectGuardNames(pattern, guards);
++  const guardNames = Array.from(guards).sort();
+   if (typeof pattern !== 'object' || pattern === null) {
+-    return { kind: typeof pattern, children: [] };
++    return { schemaVersion: '1.0', kind: typeof pattern, guardNames, children: [] };
+   }
+   const rec = pattern as Record<symbol | string, unknown>;
+   const label = rec[Symbol.for('ts-pattern/patternLabel')] as string | undefined;
+-  return { kind: 'object', label, children: [] };
++  return { schemaVersion: '1.0', kind: 'object', label, guardNames, children: [] };
+ }

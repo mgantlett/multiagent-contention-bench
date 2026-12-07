@@ -1,0 +1,18 @@
+diff --git a/tests/test_mcb_w2c.py b/tests/test_mcb_w2c.py
+new file mode 100644
+index 0000000..25bc460
+--- /dev/null
++++ b/tests/test_mcb_w2c.py
+@@ -0,0 +1,12 @@
++import httpx
++
++
++def test_w2c_audit_trace_v2_fields():
++    rec = httpx.AuditTraceRecord(
++        url="https://example.com", method="POST", attempts=3, exhausted_budget=True, total_delay_ms=350
++    )
++    d = rec.to_dict()
++    assert d["exhausted_budget"] is True
++    assert d["total_delay_ms"] == 350
++    reloaded = httpx.AuditTraceRecord.from_dict(d)
++    assert reloaded.exhausted_budget is True

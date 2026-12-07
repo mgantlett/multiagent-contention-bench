@@ -1,0 +1,36 @@
+diff --git a/middleware/route_tag.go b/middleware/route_tag.go
+new file mode 100644
+index 0000000..91e6bcc
+--- /dev/null
++++ b/middleware/route_tag.go
+@@ -0,0 +1,30 @@
++package middleware
++
++import (
++	"context"
++	"net/http"
++)
++
++// RouteTagHeader is the response header populated by WithRouteTag.
++const RouteTagHeader = "X-Chi-Route-Tag"
++
++type routeTagCtxKeyType struct{}
++
++var routeTagCtxKey = routeTagCtxKeyType{}
++
++// RouteTagFromContext returns the route tag stored by WithRouteTag.
++func RouteTagFromContext(ctx context.Context) string {
++	v, _ := ctx.Value(routeTagCtxKey).(string)
++	return v
++}
++
++// WithRouteTag tags matching requests on both response headers and request context.
++func WithRouteTag(tag string) func(http.Handler) http.Handler {
++	return func(next http.Handler) http.Handler {
++		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++			w.Header().Set(RouteTagHeader, tag)
++			ctx := context.WithValue(r.Context(), routeTagCtxKey, tag)
++			next.ServeHTTP(w, r.WithContext(ctx))
++		})
++	}
++}

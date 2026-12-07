@@ -1,0 +1,41 @@
+diff --git a/middleware/route_tag_mode.go b/middleware/route_tag_mode.go
+new file mode 100644
+index 0000000..6725124
+--- /dev/null
++++ b/middleware/route_tag_mode.go
+@@ -0,0 +1,35 @@
++package middleware
++
++import (
++	"net/http"
++	"strings"
++
++	"github.com/go-chi/chi/v5"
++)
++
++// RouteTagModeHeader records whether tag assignment used append or override mode.
++const RouteTagModeHeader = "X-Chi-Route-Tag-Mode"
++
++// WithRouteTagMode applies a route tag using "append" or "override" semantics.
++func WithRouteTagMode(tag, mode string) func(http.Handler) http.Handler {
++	if mode != "append" {
++		mode = "override"
++	}
++	return func(next http.Handler) http.Handler {
++		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++			finalTag := tag
++			if mode == "append" {
++				if prev := w.Header().Get(RouteTagHeader); prev != "" {
++					finalTag = strings.TrimSpace(prev) + "," + tag
++				}
++			}
++			if rctx := chi.RouteContext(r.Context()); rctx != nil {
++				rctx.SetMeta("route_tag", finalTag)
++				rctx.SetMeta("route_tag_mode", mode)
++			}
++			w.Header().Set(RouteTagHeader, finalTag)
++			w.Header().Set(RouteTagModeHeader, mode)
++			next.ServeHTTP(w, r)
++		})
++	}
++}

@@ -1,0 +1,17 @@
+diff --git a/tests/test_mcb_w2a.py b/tests/test_mcb_w2a.py
+new file mode 100644
+index 0000000..3581fba
+--- /dev/null
++++ b/tests/test_mcb_w2a.py
+@@ -0,0 +1,11 @@
++import httpx
++
++
++def test_w2a_url_redacted_case_insensitive_and_ipv6():
++    u = httpx.URL("https://user:pw@[::1]:8443/items?API_KEY=k1&API_KEY=k2&q=ok")
++    red = u.redacted()
++    assert "pw" not in str(red)
++    assert "k1" not in str(red)
++    assert "k2" not in str(red)
++    assert red.host == "::1"
++    assert red.params["q"] == "ok"

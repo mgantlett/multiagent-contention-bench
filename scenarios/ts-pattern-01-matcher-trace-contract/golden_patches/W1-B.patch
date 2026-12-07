@@ -1,0 +1,29 @@
+diff --git a/src/trace-collector.ts b/src/trace-collector.ts
+new file mode 100644
+index 0000000..bf7600e
+--- /dev/null
++++ b/src/trace-collector.ts
+@@ -0,0 +1,23 @@
++export interface CollectedTrace {
++  label: string;
++  inputType: string;
++  matchedBranch: number;
++  timestampMs: number;
++  matched?: boolean;
++  branchCount?: number;
++}
++
++const collectedTraces: CollectedTrace[] = [];
++
++export function recordMatchTrace(event: CollectedTrace): void {
++  collectedTraces.push({ ...event });
++}
++
++export function getLastMatchTrace(): CollectedTrace | undefined {
++  if (collectedTraces.length === 0) return undefined;
++  return { ...collectedTraces[collectedTraces.length - 1] };
++}
++
++export function clearMatchTraces(): void {
++  collectedTraces.length = 0;
++}

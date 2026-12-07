@@ -1,0 +1,24 @@
+diff --git a/httpx/_urls.py b/httpx/_urls.py
+index 301d087..8aa462a 100644
+--- a/httpx/_urls.py
++++ b/httpx/_urls.py
+@@ -351,6 +351,19 @@ class URL:
+     def copy_merge_params(self, params: QueryParamTypes) -> URL:
+         return self.copy_with(params=self.params.merge(params))
+ 
++    def redacted(self) -> URL:
++        sensitive = {"token", "api_key", "secret", "password"}
++        updates: dict[str, typing.Any] = {}
++        if self.username or self.password:
++            updates["username"] = "***" if self.username else None
++            updates["password"] = "***" if self.password else None
++        if self.params:
++            masked: list[tuple[str, str]] = []
++            for k, v in self.params.multi_items():
++                masked.append((k, "***" if k.lower() in sensitive else v))
++            updates["params"] = QueryParams(masked)
++        return self.copy_with(**updates)
++
+     def join(self, url: URL | str) -> URL:
+         """
+         Return an absolute URL, using this URL as the base.

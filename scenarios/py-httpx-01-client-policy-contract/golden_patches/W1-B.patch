@@ -1,0 +1,62 @@
+diff --git a/httpx/_client.py b/httpx/_client.py
+index 13cd933..7e3b948 100644
+--- a/httpx/_client.py
++++ b/httpx/_client.py
+@@ -200,6 +200,7 @@ class BaseClient:
+         base_url: URL | str = "",
+         trust_env: bool = True,
+         default_encoding: str | typing.Callable[[bytes], str] = "utf-8",
++        max_header_bytes: int | None = None,
+     ) -> None:
+         event_hooks = {} if event_hooks is None else event_hooks
+ 
+@@ -218,6 +219,7 @@ class BaseClient:
+         }
+         self._trust_env = trust_env
+         self._default_encoding = default_encoding
++        self._max_header_bytes = max_header_bytes
+         self._state = ClientState.UNOPENED
+ 
+     @property
+@@ -236,6 +238,17 @@ class BaseClient:
+             return url
+         return url.copy_with(raw_path=url.raw_path + b"/")
+ 
++    def _enforce_header_budget(self, headers: Headers) -> None:
++        limit = getattr(self, "_max_header_bytes", None)
++        pol = getattr(self, "_policy", None)
++        if limit is None and pol is not None:
++            limit = pol.max_header_bytes
++        if limit is None:
++            return
++        total = sum(len(k) + len(v) for k, v in headers.raw)
++        if total > limit:
++            raise ValueError(f"Request headers {total}B exceed policy max_header_bytes={limit}")
++
+     def _get_proxy_map(
+         self, proxy: ProxyTypes | None, allow_env_proxies: bool
+     ) -> dict[str, Proxy | None]:
+@@ -365,6 +378,7 @@ class BaseClient:
+         """
+         url = self._merge_url(url)
+         headers = self._merge_headers(headers)
++        self._enforce_header_budget(headers)
+         cookies = self._merge_cookies(cookies)
+         params = self._merge_queryparams(params)
+         extensions = {} if extensions is None else extensions
+@@ -658,6 +672,7 @@ class Client(BaseClient):
+         base_url: URL | str = "",
+         transport: BaseTransport | None = None,
+         default_encoding: str | typing.Callable[[bytes], str] = "utf-8",
++        max_header_bytes: int | None = None,
+     ) -> None:
+         super().__init__(
+             auth=auth,
+@@ -671,6 +686,7 @@ class Client(BaseClient):
+             base_url=base_url,
+             trust_env=trust_env,
+             default_encoding=default_encoding,
++            max_header_bytes=max_header_bytes,
+         )
+ 
+         if http2:

@@ -1,0 +1,32 @@
+diff --git a/manifest.go b/manifest.go
+index 5b8760f..869649a 100644
+--- a/manifest.go
++++ b/manifest.go
+@@ -7,16 +7,22 @@ import (
+ 
+ // RouteSpec describes one registered route entry in JSON manifest output.
+ type RouteSpec struct {
+-	Method  string   `json:"method"`
+-	Pattern string   `json:"pattern"`
+-	Tags    []string `json:"tags,omitempty"`
++	Method          string   `json:"method"`
++	Pattern         string   `json:"pattern"`
++	Tags            []string `json:"tags,omitempty"`
++	MiddlewareCount int      `json:"middleware_count"`
++	InheritedTags   []string `json:"inherited_tags,omitempty"`
+ }
+ 
+ // WalkManifest walks r and returns deterministic RouteSpec entries.
+ func WalkManifest(r Routes) ([]RouteSpec, error) {
+ 	var specs []RouteSpec
+-	err := Walk(r, func(method, route string, _ http.Handler, _ ...func(http.Handler) http.Handler) error {
+-		specs = append(specs, RouteSpec{Method: method, Pattern: route})
++	err := Walk(r, func(method, route string, _ http.Handler, mws ...func(http.Handler) http.Handler) error {
++		specs = append(specs, RouteSpec{
++			Method:          method,
++			Pattern:         route,
++			MiddlewareCount: len(mws),
++		})
+ 		return nil
+ 	})
+ 	return specs, err

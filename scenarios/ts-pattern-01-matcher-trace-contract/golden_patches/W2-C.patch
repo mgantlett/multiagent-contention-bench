@@ -1,0 +1,28 @@
+diff --git a/src/trace-contract.ts b/src/trace-contract.ts
+index 26cc8ec..568610d 100644
+--- a/src/trace-contract.ts
++++ b/src/trace-contract.ts
+@@ -3,15 +3,20 @@ export interface MatchTraceEvent {
+   inputType: string;
+   matchedBranch: number;
+   timestampMs: number;
++  matched?: boolean;
++  branchCount?: number;
+ }
+ 
+ export function isMatchTraceEvent(value: unknown): value is MatchTraceEvent {
+   if (typeof value !== 'object' || value === null) return false;
+   const obj = value as Record<string, unknown>;
+-  return (
++  const baseValid =
+     typeof obj.label === 'string' &&
+     typeof obj.inputType === 'string' &&
+     typeof obj.matchedBranch === 'number' &&
+-    typeof obj.timestampMs === 'number'
+-  );
++    typeof obj.timestampMs === 'number';
++  if (!baseValid) return false;
++  if (obj.matched !== undefined && typeof obj.matched !== 'boolean') return false;
++  if (obj.branchCount !== undefined && typeof obj.branchCount !== 'number') return false;
++  return true;
+ }

@@ -1,0 +1,14 @@
+diff --git a/tests/test_mcb_w2b.py b/tests/test_mcb_w2b.py
+new file mode 100644
+index 0000000..3413468
+--- /dev/null
++++ b/tests/test_mcb_w2b.py
+@@ -0,0 +1,8 @@
++import httpx
++
++
++def test_w2b_retry_budget_can_retry():
++    b = httpx.RetryBudget(max_attempts=3, base_delay_ms=100, max_total_delay_ms=250)
++    assert b.can_retry(503, 1, 0) is True
++    assert b.can_retry(400, 1, 0) is False
++    assert b.can_retry(503, 2, 100) is False

@@ -1,0 +1,213 @@
+diff --git a/middleware/mcb_w1a_test.go b/middleware/mcb_w1a_test.go
+new file mode 100644
+index 0000000..6dc552f
+--- /dev/null
++++ b/middleware/mcb_w1a_test.go
+@@ -0,0 +1,41 @@
++package middleware_test
++
++import (
++	"net/http"
++	"net/http/httptest"
++	"sync"
++	"testing"
++	"time"
++
++	"github.com/go-chi/chi/v5/middleware"
++)
++
++func TestW1AThrottleOnReject(t *testing.T) {
++	started := make(chan struct{})
++	release := make(chan struct{})
++	var reasonGot string
++	var mu sync.Mutex
++	h := middleware.ThrottleWithOpts(middleware.ThrottleOpts{
++		Limit: 1, BacklogLimit: 0, BacklogTimeout: 50 * time.Millisecond,
++		OnReject: func(_ *http.Request, reason string) {
++			mu.Lock()
++			reasonGot = reason
++			mu.Unlock()
++		},
++	})(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
++		close(started)
++		<-release
++		w.WriteHeader(http.StatusOK)
++	}))
++
++	go h.ServeHTTP(httptest.NewRecorder(), httptest.NewRequest(http.MethodGet, "/", nil))
++	<-started
++	rec := httptest.NewRecorder()
++	h.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/", nil))
++	close(release)
++	mu.Lock()
++	defer mu.Unlock()
++	if rec.Code != http.StatusTooManyRequests || reasonGot != "capacity_exceeded" {
++		t.Fatalf("expected 429 capacity_exceeded, got code=%d reason=%q", rec.Code, reasonGot)
++	}
++}
+diff --git a/middleware/mcb_w1b_test.go b/middleware/mcb_w1b_test.go
+new file mode 100644
+index 0000000..340a90b
+--- /dev/null
++++ b/middleware/mcb_w1b_test.go
+@@ -0,0 +1,26 @@
++package middleware_test
++
++import (
++	"net/http"
++	"net/http/httptest"
++	"testing"
++	"time"
++
++	"github.com/go-chi/chi/v5/middleware"
++)
++
++func TestW1BRequestBudget(t *testing.T) {
++	h := middleware.WithRequestBudget(250 * time.Millisecond)(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		if _, ok := r.Context().Deadline(); !ok {
++			t.Fatal("expected deadline on request context")
++		}
++		w.WriteHeader(http.StatusOK)
++	}))
++	req := httptest.NewRequest(http.MethodGet, "/", nil)
++	req.Header.Set(middleware.RequestBudgetHeader, "120")
++	rec := httptest.NewRecorder()
++	h.ServeHTTP(rec, req)
++	if rec.Header().Get(middleware.AppliedBudgetHeader) != "120" {
++		t.Fatalf("expected 120ms header, got %q", rec.Header().Get(middleware.AppliedBudgetHeader))
++	}
++}
+diff --git a/middleware/mcb_w1c_test.go b/middleware/mcb_w1c_test.go
+new file mode 100644
+index 0000000..1e53c31
+--- /dev/null
++++ b/middleware/mcb_w1c_test.go
+@@ -0,0 +1,27 @@
++package middleware_test
++
++import (
++	"encoding/json"
++	"net/http"
++	"net/http/httptest"
++	"testing"
++
++	"github.com/go-chi/chi/v5/middleware"
++)
++
++func TestW1CThrottleErrorSchema(t *testing.T) {
++	rec := httptest.NewRecorder()
++	err := middleware.WriteThrottleError(rec, http.StatusTooManyRequests, middleware.ThrottleErrorPayload{
++		Code: "THROTTLED", Reason: "capacity_exceeded", RetryAfterMs: 1000,
++	})
++	if err != nil {
++		t.Fatal(err)
++	}
++	var decoded map[string]any
++	if err := json.Unmarshal(rec.Body.Bytes(), &decoded); err != nil {
++		t.Fatal(err)
++	}
++	if decoded["code"] != "THROTTLED" || decoded["reason"] != "capacity_exceeded" {
++		t.Fatalf("unexpected error payload: %v", decoded)
++	}
++}
+diff --git a/middleware/mcb_w2a_test.go b/middleware/mcb_w2a_test.go
+new file mode 100644
+index 0000000..7056eb2
+--- /dev/null
++++ b/middleware/mcb_w2a_test.go
+@@ -0,0 +1,31 @@
++package middleware_test
++
++import (
++	"net/http"
++	"net/http/httptest"
++	"sync"
++	"testing"
++	"time"
++
++	"github.com/go-chi/chi/v5/middleware"
++)
++
++func TestW2AThrottleRaceAccounting(t *testing.T) {
++	stats := &middleware.ThrottleStats{}
++	opts := middleware.WrapThrottleStats(middleware.ThrottleOpts{Limit: 1, BacklogTimeout: 10 * time.Millisecond}, stats)
++	h := stats.TrackActive(middleware.ThrottleWithOpts(opts)(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
++		w.WriteHeader(http.StatusOK)
++	})))
++	var wg sync.WaitGroup
++	for range 8 {
++		wg.Add(1)
++		go func() {
++			defer wg.Done()
++			h.ServeHTTP(httptest.NewRecorder(), httptest.NewRequest(http.MethodGet, "/", nil))
++		}()
++	}
++	wg.Wait()
++	if stats.Active() != 0 {
++		t.Fatalf("expected active=0 after requests finish, got %d", stats.Active())
++	}
++}
+diff --git a/middleware/mcb_w2b_test.go b/middleware/mcb_w2b_test.go
+new file mode 100644
+index 0000000..e90f9e8
+--- /dev/null
++++ b/middleware/mcb_w2b_test.go
+@@ -0,0 +1,25 @@
++package middleware_test
++
++import (
++	"net/http"
++	"net/http/httptest"
++	"testing"
++
++	"github.com/go-chi/chi/v5/middleware"
++)
++
++func TestW2BBudgetExhaustedReject(t *testing.T) {
++	var reasonGot string
++	h := middleware.WithBudgetGuard(func(_ *http.Request, reason string) {
++		reasonGot = reason
++	})(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
++		w.WriteHeader(http.StatusOK)
++	}))
++	req := httptest.NewRequest(http.MethodGet, "/", nil)
++	req.Header.Set(middleware.RequestBudgetHeader, "0")
++	rec := httptest.NewRecorder()
++	h.ServeHTTP(rec, req)
++	if rec.Code != http.StatusGatewayTimeout || reasonGot != "budget_exhausted" {
++		t.Fatalf("expected 504 budget_exhausted, got %d %q", rec.Code, reasonGot)
++	}
++}
+diff --git a/middleware/mcb_w2c_test.go b/middleware/mcb_w2c_test.go
+new file mode 100644
+index 0000000..f94e67b
+--- /dev/null
++++ b/middleware/mcb_w2c_test.go
+@@ -0,0 +1,27 @@
++package middleware_test
++
++import (
++	"encoding/json"
++	"net/http"
++	"net/http/httptest"
++	"testing"
++
++	"github.com/go-chi/chi/v5/middleware"
++)
++
++func TestW2CThrottleErrorCompat(t *testing.T) {
++	rec := httptest.NewRecorder()
++	_ = middleware.WriteThrottleError(rec, http.StatusTooManyRequests, middleware.ThrottleErrorPayload{
++		Code: "BUDGET", Reason: "budget_exhausted", RetryAfterMs: 500, BudgetRemainingMs: 12,
++	})
++	if rec.Header().Get("Content-Type") != "application/json" {
++		t.Fatalf("expected json content type, got %q", rec.Header().Get("Content-Type"))
++	}
++	var decoded map[string]any
++	if err := json.Unmarshal(rec.Body.Bytes(), &decoded); err != nil {
++		t.Fatal(err)
++	}
++	if decoded["budget_remaining_ms"] != float64(12) {
++		t.Fatalf("expected budget_remaining_ms=12, got %v", decoded)
++	}
++}

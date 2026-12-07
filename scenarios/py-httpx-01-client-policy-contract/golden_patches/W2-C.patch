@@ -1,0 +1,53 @@
+diff --git a/httpx/__init__.py b/httpx/__init__.py
+index dc82b9f..81c8a04 100644
+--- a/httpx/__init__.py
++++ b/httpx/__init__.py
+@@ -81,6 +81,7 @@ __all__ = [
+     "Request",
+     "RequestError",
+     "RequestNotRead",
++    "RequestPolicy",
+     "policy_from_dict",
+     "policy_to_dict",
+     "Response",
+diff --git a/httpx/_policy_contract.py b/httpx/_policy_contract.py
+index 74c1f53..81736b1 100644
+--- a/httpx/_policy_contract.py
++++ b/httpx/_policy_contract.py
+@@ -1,23 +1,29 @@
+-from types import SimpleNamespace
++from ._config import RequestPolicy
+ 
+ 
+-def policy_to_dict(policy: object) -> dict[str, object]:
++def policy_to_dict(policy: RequestPolicy) -> dict[str, object]:
+     return {
+-        "max_header_bytes": getattr(policy, "max_header_bytes", None),
+-        "strict_redirects": bool(getattr(policy, "strict_redirects", False)),
+-        "policy_tag": getattr(policy, "policy_tag", None),
++        "schema_version": "1.0",
++        "max_header_bytes": policy.max_header_bytes,
++        "strict_redirects": policy.strict_redirects,
++        "policy_tag": policy.policy_tag,
++        "allow_downgrade": policy.allow_downgrade,
+     }
+ 
+ 
+-def policy_from_dict(data: dict[str, object]) -> object:
++def policy_from_dict(data: dict[str, object]) -> RequestPolicy:
++    schema_ver = data.get("schema_version", "1.0")
++    if schema_ver != "1.0":
++        raise ValueError(f"Unsupported RequestPolicy schema_version: {schema_ver}")
+     max_hb = data.get("max_header_bytes")
+     if max_hb is not None and not isinstance(max_hb, int):
+         raise ValueError("max_header_bytes must be int or None")
+     tag = data.get("policy_tag")
+     if tag is not None and not isinstance(tag, str):
+         raise ValueError("policy_tag must be str or None")
+-    return SimpleNamespace(
++    return RequestPolicy(
+         max_header_bytes=max_hb,
+         strict_redirects=bool(data.get("strict_redirects", False)),
+         policy_tag=tag,
++        allow_downgrade=bool(data.get("allow_downgrade", False)),
+     )

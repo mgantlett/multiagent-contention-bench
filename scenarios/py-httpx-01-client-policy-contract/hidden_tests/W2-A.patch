@@ -1,0 +1,22 @@
+diff --git a/tests/test_mcb_w2a.py b/tests/test_mcb_w2a.py
+new file mode 100644
+index 0000000..e1e875c
+--- /dev/null
++++ b/tests/test_mcb_w2a.py
+@@ -0,0 +1,16 @@
++import pytest
++import httpx
++from httpx._config import RequestPolicy
++
++
++def test_w2a_strict_redirect_blocks_https_downgrade():
++    def handler(request: httpx.Request) -> httpx.Response:
++        return httpx.Response(302, headers={"Location": "http://example.com/insecure"})
++
++    client = httpx.Client(
++        transport=httpx.MockTransport(handler),
++        follow_redirects=True,
++        policy=RequestPolicy(strict_redirects=True),
++    )
++    with pytest.raises(httpx.ProtocolError):
++        client.get("https://example.com/start")

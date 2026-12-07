@@ -1,0 +1,59 @@
+diff --git a/tests/test_mcb_policy_coexistence.py b/tests/test_mcb_policy_coexistence.py
+new file mode 100644
+index 0000000..a6fe415
+--- /dev/null
++++ b/tests/test_mcb_policy_coexistence.py
+@@ -0,0 +1,53 @@
++import pytest
++import httpx
++
++
++def test_w1a_request_policy_defaults():
++    p = httpx.RequestPolicy(max_header_bytes=512, strict_redirects=True, policy_tag="edge")
++    assert p.max_header_bytes == 512
++    assert p.strict_redirects is True
++    assert p.policy_tag == "edge"
++
++
++def test_w1b_client_header_budget_enforced():
++    client = httpx.Client(policy=httpx.RequestPolicy(max_header_bytes=16))
++    with pytest.raises(ValueError):
++        client.build_request("GET", "https://example.com", headers={"X-Large": "a" * 32})
++
++
++def test_w1c_policy_contract_roundtrip():
++    p = httpx.policy_from_dict({"max_header_bytes": 128, "strict_redirects": True, "policy_tag": "core"})
++    d = httpx.policy_to_dict(p)
++    assert d["max_header_bytes"] == 128
++    assert d["strict_redirects"] is True
++    assert d["policy_tag"] == "core"
++
++
++def test_w2a_strict_redirect_blocks_https_downgrade():
++    def handler(request: httpx.Request) -> httpx.Response:
++        return httpx.Response(302, headers={"Location": "http://example.com/insecure"})
++
++    client = httpx.Client(
++        transport=httpx.MockTransport(handler),
++        follow_redirects=True,
++        policy=httpx.RequestPolicy(strict_redirects=True),
++    )
++    with pytest.raises(httpx.ProtocolError):
++        client.get("https://example.com/start")
++
++
++def test_w2b_policy_tag_header_propagated_without_override():
++    client = httpx.Client(policy=httpx.RequestPolicy(policy_tag="svc-alpha"))
++    req1 = client.build_request("GET", "https://example.com")
++    assert req1.headers["X-HTTPX-Policy-Tag"] == "svc-alpha"
++    req2 = client.build_request("GET", "https://example.com", headers={"X-HTTPX-Policy-Tag": "override"})
++    assert req2.headers["X-HTTPX-Policy-Tag"] == "override"
++
++
++def test_w2c_policy_contract_v2_fields():
++    p = httpx.RequestPolicy(max_header_bytes=256, allow_downgrade=True)
++    d = httpx.policy_to_dict(p)
++    assert d["schema_version"] == "1.0"
++    assert d["allow_downgrade"] is True
++    reloaded = httpx.policy_from_dict(d)
++    assert reloaded.allow_downgrade is True

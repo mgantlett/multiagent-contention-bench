@@ -1,0 +1,17 @@
+version = "1.0"
+
+[metadata]
+id = "go-chi-02-throttler-telemetry-pipeline"
+title = "Throttler rejection callback, request budget guard, and JSON error contract"
+language = "go"
+repo_url = "https://github.com/go-chi/chi.git"
+commit_sha = "a13852e080eae0ce6855d94aaab2a3e0ce92f23b"
+approx_loc = 13767
+waves = 2
+agents_per_wave = 3
+
+[verifier]
+timeout_sec = 300
+
+[agent]
+timeout_sec = 900

@@ -1,0 +1,157 @@
+diff --git a/mcb_w1a_test.go b/mcb_w1a_test.go
+new file mode 100644
+index 0000000..fa3f3d2
+--- /dev/null
++++ b/mcb_w1a_test.go
+@@ -0,0 +1,19 @@
++package chi
++
++import "testing"
++
++func TestW1AContextMeta(t *testing.T) {
++	rctx := NewRouteContext()
++	rctx.SetMeta("route_tag", "v1")
++	if v, ok := rctx.GetMeta("route_tag"); !ok || v != "v1" {
++		t.Fatalf("expected v1, got %q ok=%v", v, ok)
++	}
++	cloned := rctx.Clone()
++	rctx.Reset()
++	if _, ok := rctx.GetMeta("route_tag"); ok {
++		t.Fatal("expected Reset to clear metadata")
++	}
++	if v, ok := cloned.GetMeta("route_tag"); !ok || v != "v1" {
++		t.Fatalf("expected cloned meta preserved, got %q", v)
++	}
++}
+diff --git a/mcb_w1c_test.go b/mcb_w1c_test.go
+new file mode 100644
+index 0000000..a90e066
+--- /dev/null
++++ b/mcb_w1c_test.go
+@@ -0,0 +1,23 @@
++package chi
++
++import (
++	"encoding/json"
++	"net/http"
++	"testing"
++)
++
++func TestW1CManifestContract(t *testing.T) {
++	r := NewRouter()
++	r.Get("/health", func(w http.ResponseWriter, _ *http.Request) { w.WriteHeader(http.StatusOK) })
++	raw, err := MarshalManifest(r)
++	if err != nil {
++		t.Fatal(err)
++	}
++	var decoded []map[string]any
++	if err := json.Unmarshal(raw, &decoded); err != nil {
++		t.Fatal(err)
++	}
++	if len(decoded) != 1 || decoded[0]["method"] != "GET" || decoded[0]["pattern"] != "/health" {
++		t.Fatalf("unexpected manifest JSON: %s", string(raw))
++	}
++}
+diff --git a/mcb_w2a_test.go b/mcb_w2a_test.go
+new file mode 100644
+index 0000000..b6371d4
+--- /dev/null
++++ b/mcb_w2a_test.go
+@@ -0,0 +1,15 @@
++package chi
++
++import "testing"
++
++func TestW2ASubrouterMetaPreserved(t *testing.T) {
++	rctx := NewRouteContext()
++	rctx.SetMeta("route_tag", "parent")
++	snap := rctx.SnapshotMeta()
++	rctx.Reset()
++	rctx.SetMeta("child", "1")
++	rctx.RestoreMeta(snap)
++	if v, ok := rctx.GetMeta("route_tag"); !ok || v != "parent" {
++		t.Fatalf("expected parent meta restored, got %q", v)
++	}
++}
+diff --git a/mcb_w2c_test.go b/mcb_w2c_test.go
+new file mode 100644
+index 0000000..0736a91
+--- /dev/null
++++ b/mcb_w2c_test.go
+@@ -0,0 +1,16 @@
++package chi
++
++import (
++	"net/http"
++	"testing"
++)
++
++func TestW2CManifestCompat(t *testing.T) {
++	r := NewRouter()
++	r.Use(func(next http.Handler) http.Handler { return next })
++	r.Get("/items", func(w http.ResponseWriter, _ *http.Request) { w.WriteHeader(http.StatusOK) })
++	specs, err := WalkManifest(r)
++	if err != nil || len(specs) != 1 || specs[0].MiddlewareCount != 1 {
++		t.Fatalf("expected middleware_count=1, got %+v err=%v", specs, err)
++	}
++}
+diff --git a/middleware/mcb_w1b_test.go b/middleware/mcb_w1b_test.go
+new file mode 100644
+index 0000000..85a9b0b
+--- /dev/null
++++ b/middleware/mcb_w1b_test.go
+@@ -0,0 +1,23 @@
++package middleware_test
++
++import (
++	"net/http"
++	"net/http/httptest"
++	"testing"
++
++	"github.com/go-chi/chi/v5"
++	"github.com/go-chi/chi/v5/middleware"
++)
++
++func TestW1BRouteTagMiddleware(t *testing.T) {
++	r := chi.NewRouter()
++	r.Use(middleware.WithRouteTag("api-v1"))
++	r.Get("/ping", func(w http.ResponseWriter, r *http.Request) {
++		w.Write([]byte(middleware.RouteTagFromContext(r.Context())))
++	})
++	rec := httptest.NewRecorder()
++	r.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/ping", nil))
++	if rec.Header().Get(middleware.RouteTagHeader) != "api-v1" || rec.Body.String() != "api-v1" {
++		t.Fatalf("unexpected tag output: hdr=%q body=%q", rec.Header().Get(middleware.RouteTagHeader), rec.Body.String())
++	}
++}
+diff --git a/middleware/mcb_w2b_test.go b/middleware/mcb_w2b_test.go
+new file mode 100644
+index 0000000..dfd824e
+--- /dev/null
++++ b/middleware/mcb_w2b_test.go
+@@ -0,0 +1,25 @@
++package middleware_test
++
++import (
++	"net/http"
++	"net/http/httptest"
++	"testing"
++
++	"github.com/go-chi/chi/v5"
++	"github.com/go-chi/chi/v5/middleware"
++)
++
++func TestW2BRouteTagMode(t *testing.T) {
++	r := chi.NewRouter()
++	r.Use(middleware.WithRouteTag("base"))
++	r.Use(middleware.WithRouteTagMode("child", "append"))
++	r.Get("/ping", func(w http.ResponseWriter, r *http.Request) {
++		tag, _ := chi.RouteContext(r.Context()).GetMeta("route_tag")
++		w.Write([]byte(tag))
++	})
++	rec := httptest.NewRecorder()
++	r.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/ping", nil))
++	if rec.Header().Get(middleware.RouteTagHeader) != "base,child" || rec.Header().Get(middleware.RouteTagModeHeader) != "append" {
++		t.Fatalf("unexpected append mode output: %+v", rec.Header())
++	}
++}

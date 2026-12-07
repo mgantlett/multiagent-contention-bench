@@ -1,0 +1,32 @@
+diff --git a/middleware/mcb_w1b_test.go b/middleware/mcb_w1b_test.go
+new file mode 100644
+index 0000000..340a90b
+--- /dev/null
++++ b/middleware/mcb_w1b_test.go
+@@ -0,0 +1,26 @@
++package middleware_test
++
++import (
++	"net/http"
++	"net/http/httptest"
++	"testing"
++	"time"
++
++	"github.com/go-chi/chi/v5/middleware"
++)
++
++func TestW1BRequestBudget(t *testing.T) {
++	h := middleware.WithRequestBudget(250 * time.Millisecond)(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		if _, ok := r.Context().Deadline(); !ok {
++			t.Fatal("expected deadline on request context")
++		}
++		w.WriteHeader(http.StatusOK)
++	}))
++	req := httptest.NewRequest(http.MethodGet, "/", nil)
++	req.Header.Set(middleware.RequestBudgetHeader, "120")
++	rec := httptest.NewRecorder()
++	h.ServeHTTP(rec, req)
++	if rec.Header().Get(middleware.AppliedBudgetHeader) != "120" {
++		t.Fatalf("expected 120ms header, got %q", rec.Header().Get(middleware.AppliedBudgetHeader))
++	}
++}

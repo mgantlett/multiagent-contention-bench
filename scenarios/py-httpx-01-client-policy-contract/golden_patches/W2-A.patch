@@ -1,0 +1,60 @@
+diff --git a/httpx/_client.py b/httpx/_client.py
+index 7e3b948..f366ba1 100644
+--- a/httpx/_client.py
++++ b/httpx/_client.py
+@@ -15,6 +15,7 @@ from ._config import (
+     DEFAULT_LIMITS,
+     DEFAULT_MAX_REDIRECTS,
+     DEFAULT_TIMEOUT_CONFIG,
++    RequestPolicy,
+     Limits,
+     Proxy,
+     Timeout,
+@@ -201,6 +202,7 @@ class BaseClient:
+         trust_env: bool = True,
+         default_encoding: str | typing.Callable[[bytes], str] = "utf-8",
+         max_header_bytes: int | None = None,
++        policy: RequestPolicy | None = None,
+     ) -> None:
+         event_hooks = {} if event_hooks is None else event_hooks
+ 
+@@ -219,7 +221,8 @@ class BaseClient:
+         }
+         self._trust_env = trust_env
+         self._default_encoding = default_encoding
+-        self._max_header_bytes = max_header_bytes
++        self._policy = policy or RequestPolicy(max_header_bytes=max_header_bytes)
++        self._max_header_bytes = max_header_bytes if max_header_bytes is not None else self._policy.max_header_bytes
+         self._state = ClientState.UNOPENED
+ 
+     @property
+@@ -493,6 +496,13 @@ class BaseClient:
+         """
+         method = self._redirect_method(request, response)
+         url = self._redirect_url(request, response)
++        if (
++            self._policy.strict_redirects
++            and not self._policy.allow_downgrade
++            and request.url.scheme == "https"
++            and url.scheme == "http"
++        ):
++            raise RemoteProtocolError("HTTPS to HTTP downgrade redirect blocked by RequestPolicy")
+         headers = self._redirect_headers(request, url, method)
+         stream = self._redirect_stream(request, method)
+         cookies = Cookies(self.cookies)
+@@ -673,6 +683,7 @@ class Client(BaseClient):
+         transport: BaseTransport | None = None,
+         default_encoding: str | typing.Callable[[bytes], str] = "utf-8",
+         max_header_bytes: int | None = None,
++        policy: RequestPolicy | None = None,
+     ) -> None:
+         super().__init__(
+             auth=auth,
+@@ -687,6 +698,7 @@ class Client(BaseClient):
+             trust_env=trust_env,
+             default_encoding=default_encoding,
+             max_header_bytes=max_header_bytes,
++            policy=policy,
+         )
+ 
+         if http2:

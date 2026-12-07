@@ -1,0 +1,15 @@
+diff --git a/tests/mcb-w2b.test.ts b/tests/mcb-w2b.test.ts
+new file mode 100644
+index 0000000..ea2e759
+--- /dev/null
++++ b/tests/mcb-w2b.test.ts
+@@ -0,0 +1,9 @@
++import { composeTraceLabel, getTraceStack, clearMatchTraces } from '../src';
++import { recordMatchTrace } from '../src/trace-collector';
++
++test('W2-B nested label composition', () => {
++  clearMatchTraces();
++  const lbl = composeTraceLabel('outer', 'inner');
++  recordMatchTrace({ label: lbl, inputType: 'boolean', matchedBranch: 1, timestampMs: 1 });
++  expect(getTraceStack()[0].label).toBe('outer:inner');
++});

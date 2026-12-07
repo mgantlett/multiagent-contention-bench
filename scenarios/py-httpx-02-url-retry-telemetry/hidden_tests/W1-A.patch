@@ -1,0 +1,15 @@
+diff --git a/tests/test_mcb_w1a.py b/tests/test_mcb_w1a.py
+new file mode 100644
+index 0000000..b8a4982
+--- /dev/null
++++ b/tests/test_mcb_w1a.py
+@@ -0,0 +1,9 @@
++import httpx
++
++
++def test_w1a_url_redacted_basic():
++    u = httpx.URL("https://alice:s3cr3t@api.example.com/v1?token=abc&page=2")
++    red = u.redacted()
++    assert "s3cr3t" not in str(red)
++    assert "abc" not in str(red)
++    assert red.params["page"] == "2"

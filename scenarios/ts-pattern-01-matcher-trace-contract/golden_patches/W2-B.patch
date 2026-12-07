@@ -1,0 +1,44 @@
+diff --git a/src/index.ts b/src/index.ts
+index 6f47be1..f0c7d25 100644
+--- a/src/index.ts
++++ b/src/index.ts
+@@ -6,3 +6,4 @@ export { Pattern, Pattern as P };
+ export { NonExhaustiveError } from './errors';
+ export { isMatchTraceEvent } from './trace-contract';
+ export type { MatchTraceEvent } from './trace-contract';
++export { getLastMatchTrace, getTraceStack, composeTraceLabel, clearMatchTraces } from './trace-collector';
+diff --git a/src/trace-collector.ts b/src/trace-collector.ts
+index bf7600e..d044fe2 100644
+--- a/src/trace-collector.ts
++++ b/src/trace-collector.ts
+@@ -1,11 +1,9 @@
+-export interface CollectedTrace {
+-  label: string;
+-  inputType: string;
+-  matchedBranch: number;
+-  timestampMs: number;
++import type { MatchTraceEvent } from './trace-contract';
++
++export type CollectedTrace = MatchTraceEvent & {
+   matched?: boolean;
+   branchCount?: number;
+-}
++};
+ 
+ const collectedTraces: CollectedTrace[] = [];
+ 
+@@ -18,6 +16,14 @@ export function getLastMatchTrace(): CollectedTrace | undefined {
+   return { ...collectedTraces[collectedTraces.length - 1] };
+ }
+ 
++export function getTraceStack(): CollectedTrace[] {
++  return collectedTraces.map((entry) => ({ ...entry }));
++}
++
++export function composeTraceLabel(parent: string, child: string): string {
++  return `${parent}:${child}`;
++}
++
+ export function clearMatchTraces(): void {
+   collectedTraces.length = 0;
+ }

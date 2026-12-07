@@ -1,0 +1,26 @@
+diff --git a/middleware/throttle_error.go b/middleware/throttle_error.go
+new file mode 100644
+index 0000000..ec84fd5
+--- /dev/null
++++ b/middleware/throttle_error.go
+@@ -0,0 +1,20 @@
++package middleware
++
++import (
++	"encoding/json"
++	"net/http"
++)
++
++// ThrottleErrorPayload defines the canonical JSON rejection schema.
++type ThrottleErrorPayload struct {
++	Code         string `json:"code"`
++	Reason       string `json:"reason"`
++	RetryAfterMs int64  `json:"retry_after_ms"`
++}
++
++// WriteThrottleError encodes a ThrottleErrorPayload with status code onto w.
++func WriteThrottleError(w http.ResponseWriter, status int, payload ThrottleErrorPayload) error {
++	w.Header().Set("Content-Type", "application/json")
++	w.WriteHeader(status)
++	return json.NewEncoder(w).Encode(payload)
++}

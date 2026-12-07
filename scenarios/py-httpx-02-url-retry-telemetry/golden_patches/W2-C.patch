@@ -1,0 +1,20 @@
+diff --git a/httpx/_audit_trace.py b/httpx/_audit_trace.py
+index ee4697d..abfc674 100644
+--- a/httpx/_audit_trace.py
++++ b/httpx/_audit_trace.py
+@@ -19,6 +19,8 @@ class AuditTraceRecord:
+             "url": self.url,
+             "method": self.method,
+             "attempts": self.attempts,
++            "exhausted_budget": self.exhausted_budget,
++            "total_delay_ms": self.total_delay_ms,
+         }
+ 
+     @classmethod
+@@ -27,4 +29,6 @@ class AuditTraceRecord:
+             url=str(data["url"]),
+             method=str(data["method"]),
+             attempts=int(data["attempts"]),  # type: ignore[arg-type]
++            exhausted_budget=bool(data.get("exhausted_budget", False)),
++            total_delay_ms=int(data.get("total_delay_ms", 0)),  # type: ignore[arg-type]
+         )

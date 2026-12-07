@@ -1,0 +1,12 @@
+diff --git a/tests/mcb-w1c.test.ts b/tests/mcb-w1c.test.ts
+new file mode 100644
+index 0000000..63cb3d6
+--- /dev/null
++++ b/tests/mcb-w1c.test.ts
+@@ -0,0 +1,6 @@
++import { describePattern } from '../src';
++
++test('W1-C describePattern returns PatternDescriptor', () => {
++  const desc = describePattern({ id: 1 });
++  expect(desc.kind).toBe('object');
++});

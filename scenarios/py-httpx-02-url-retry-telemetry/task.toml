@@ -1,0 +1,17 @@
+version = "1.0"
+
+[metadata]
+id = "py-httpx-02-url-retry-telemetry"
+title = "URL.redacted masking, RetryBudget backoff, and AuditTraceRecord contract"
+language = "python"
+repo_url = "https://github.com/encode/httpx.git"
+commit_sha = "e347fb5e93b91f7cf63a575f595f33db8d90fe20"
+approx_loc = 17753
+waves = 2
+agents_per_wave = 3
+
+[verifier]
+timeout_sec = 300
+
+[agent]
+timeout_sec = 900

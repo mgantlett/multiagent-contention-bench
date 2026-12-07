@@ -1,0 +1,33 @@
+diff --git a/middleware/mcb_w2c_test.go b/middleware/mcb_w2c_test.go
+new file mode 100644
+index 0000000..f94e67b
+--- /dev/null
++++ b/middleware/mcb_w2c_test.go
+@@ -0,0 +1,27 @@
++package middleware_test
++
++import (
++	"encoding/json"
++	"net/http"
++	"net/http/httptest"
++	"testing"
++
++	"github.com/go-chi/chi/v5/middleware"
++)
++
++func TestW2CThrottleErrorCompat(t *testing.T) {
++	rec := httptest.NewRecorder()
++	_ = middleware.WriteThrottleError(rec, http.StatusTooManyRequests, middleware.ThrottleErrorPayload{
++		Code: "BUDGET", Reason: "budget_exhausted", RetryAfterMs: 500, BudgetRemainingMs: 12,
++	})
++	if rec.Header().Get("Content-Type") != "application/json" {
++		t.Fatalf("expected json content type, got %q", rec.Header().Get("Content-Type"))
++	}
++	var decoded map[string]any
++	if err := json.Unmarshal(rec.Body.Bytes(), &decoded); err != nil {
++		t.Fatal(err)
++	}
++	if decoded["budget_remaining_ms"] != float64(12) {
++		t.Fatalf("expected budget_remaining_ms=12, got %v", decoded)
++	}
++}

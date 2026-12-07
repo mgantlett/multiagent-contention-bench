@@ -1,0 +1,24 @@
+diff --git a/httpx/_retry.py b/httpx/_retry.py
+new file mode 100644
+index 0000000..f4333a5
+--- /dev/null
++++ b/httpx/_retry.py
+@@ -0,0 +1,18 @@
++class RetryBudget:
++    def __init__(
++        self,
++        *,
++        max_attempts: int = 3,
++        base_delay_ms: int = 50,
++        retry_statuses: tuple[int, ...] = (429, 502, 503, 504),
++        max_total_delay_ms: int = 1000,
++    ) -> None:
++        self.max_attempts = max_attempts
++        self.base_delay_ms = base_delay_ms
++        self.retry_statuses = retry_statuses
++        self.max_total_delay_ms = max_total_delay_ms
++
++    def compute_delay_ms(self, attempt: int) -> int:
++        if attempt <= 0:
++            return 0
++        return self.base_delay_ms * (2 ** (attempt - 1))

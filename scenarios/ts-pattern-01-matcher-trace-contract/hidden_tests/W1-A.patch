@@ -1,0 +1,14 @@
+diff --git a/tests/mcb-w1a.test.ts b/tests/mcb-w1a.test.ts
+new file mode 100644
+index 0000000..7b337e1
+--- /dev/null
++++ b/tests/mcb-w1a.test.ts
+@@ -0,0 +1,8 @@
++import { match } from '../src';
++
++test('W1-A match accepts trace options', () => {
++  const out = match<'a' | 'b'>('a', { trace: true, label: 'w1a' })
++    .with('a', () => 1)
++    .otherwise(() => 0);
++  expect(out).toBe(1);
++});

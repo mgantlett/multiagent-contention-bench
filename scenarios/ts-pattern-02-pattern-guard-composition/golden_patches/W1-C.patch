@@ -1,0 +1,30 @@
+diff --git a/src/describe-pattern.ts b/src/describe-pattern.ts
+new file mode 100644
+index 0000000..381ea7d
+--- /dev/null
++++ b/src/describe-pattern.ts
+@@ -0,0 +1,14 @@
++export interface PatternDescriptor {
++  kind: string;
++  label?: string;
++  children: PatternDescriptor[];
++}
++
++export function describePattern(pattern: unknown): PatternDescriptor {
++  if (typeof pattern !== 'object' || pattern === null) {
++    return { kind: typeof pattern, children: [] };
++  }
++  const rec = pattern as Record<symbol | string, unknown>;
++  const label = rec[Symbol.for('ts-pattern/patternLabel')] as string | undefined;
++  return { kind: 'object', label, children: [] };
++}
+diff --git a/src/index.ts b/src/index.ts
+index 39959c8..d735d6e 100644
+--- a/src/index.ts
++++ b/src/index.ts
+@@ -4,3 +4,5 @@ export { match } from './match';
+ export { isMatching } from './is-matching';
+ export { Pattern, Pattern as P };
+ export { NonExhaustiveError } from './errors';
++export { describePattern } from './describe-pattern';
++export type { PatternDescriptor } from './describe-pattern';

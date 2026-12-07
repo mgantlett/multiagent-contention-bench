@@ -1,0 +1,14 @@
+diff --git a/tests/test_mcb_w1c.py b/tests/test_mcb_w1c.py
+new file mode 100644
+index 0000000..d5a326f
+--- /dev/null
++++ b/tests/test_mcb_w1c.py
+@@ -0,0 +1,8 @@
++import httpx
++
++
++def test_w1c_audit_trace_roundtrip():
++    rec = httpx.AuditTraceRecord.from_dict({"url": "https://example.com", "method": "GET", "attempts": 2})
++    d = rec.to_dict()
++    assert d["url"] == "https://example.com"
++    assert d["attempts"] == 2

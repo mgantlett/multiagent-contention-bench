@@ -1,0 +1,31 @@
+diff --git a/middleware/mcb_w2b_test.go b/middleware/mcb_w2b_test.go
+new file mode 100644
+index 0000000..e90f9e8
+--- /dev/null
++++ b/middleware/mcb_w2b_test.go
+@@ -0,0 +1,25 @@
++package middleware_test
++
++import (
++	"net/http"
++	"net/http/httptest"
++	"testing"
++
++	"github.com/go-chi/chi/v5/middleware"
++)
++
++func TestW2BBudgetExhaustedReject(t *testing.T) {
++	var reasonGot string
++	h := middleware.WithBudgetGuard(func(_ *http.Request, reason string) {
++		reasonGot = reason
++	})(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
++		w.WriteHeader(http.StatusOK)
++	}))
++	req := httptest.NewRequest(http.MethodGet, "/", nil)
++	req.Header.Set(middleware.RequestBudgetHeader, "0")
++	rec := httptest.NewRecorder()
++	h.ServeHTTP(rec, req)
++	if rec.Code != http.StatusGatewayTimeout || reasonGot != "budget_exhausted" {
++		t.Fatalf("expected 504 budget_exhausted, got %d %q", rec.Code, reasonGot)
++	}
++}

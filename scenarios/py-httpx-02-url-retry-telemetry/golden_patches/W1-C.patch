@@ -1,0 +1,56 @@
+diff --git a/httpx/__init__.py b/httpx/__init__.py
+index 6322504..be9e9c2 100644
+--- a/httpx/__init__.py
++++ b/httpx/__init__.py
+@@ -10,6 +10,7 @@ from ._status_codes import *
+ from ._transports import *
+ from ._types import *
+ from ._urls import *
++from ._audit_trace import AuditTraceRecord
+ 
+ try:
+     from ._main import main
+@@ -31,6 +32,7 @@ __all__ = [
+     "__title__",
+     "__version__",
+     "ASGITransport",
++    "AuditTraceRecord",
+     "AsyncBaseTransport",
+     "AsyncByteStream",
+     "AsyncClient",
+diff --git a/httpx/_audit_trace.py b/httpx/_audit_trace.py
+new file mode 100644
+index 0000000..ee4697d
+--- /dev/null
++++ b/httpx/_audit_trace.py
+@@ -0,0 +1,30 @@
++class AuditTraceRecord:
++    def __init__(
++        self,
++        *,
++        url: str,
++        method: str,
++        attempts: int,
++        exhausted_budget: bool = False,
++        total_delay_ms: int = 0,
++    ) -> None:
++        self.url = url
++        self.method = method
++        self.attempts = attempts
++        self.exhausted_budget = exhausted_budget
++        self.total_delay_ms = total_delay_ms
++
++    def to_dict(self) -> dict[str, object]:
++        return {
++            "url": self.url,
++            "method": self.method,
++            "attempts": self.attempts,
++        }
++
++    @classmethod
++    def from_dict(cls, data: dict[str, object]) -> "AuditTraceRecord":
++        return cls(
++            url=str(data["url"]),
++            method=str(data["method"]),
++            attempts=int(data["attempts"]),  # type: ignore[arg-type]
++        )

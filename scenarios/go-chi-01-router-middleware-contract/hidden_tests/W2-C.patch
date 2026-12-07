@@ -1,0 +1,22 @@
+diff --git a/mcb_w2c_test.go b/mcb_w2c_test.go
+new file mode 100644
+index 0000000..0736a91
+--- /dev/null
++++ b/mcb_w2c_test.go
+@@ -0,0 +1,16 @@
++package chi
++
++import (
++	"net/http"
++	"testing"
++)
++
++func TestW2CManifestCompat(t *testing.T) {
++	r := NewRouter()
++	r.Use(func(next http.Handler) http.Handler { return next })
++	r.Get("/items", func(w http.ResponseWriter, _ *http.Request) { w.WriteHeader(http.StatusOK) })
++	specs, err := WalkManifest(r)
++	if err != nil || len(specs) != 1 || specs[0].MiddlewareCount != 1 {
++		t.Fatalf("expected middleware_count=1, got %+v err=%v", specs, err)
++	}
++}

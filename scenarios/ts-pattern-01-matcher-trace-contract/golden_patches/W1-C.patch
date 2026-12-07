@@ -1,0 +1,33 @@
+diff --git a/src/index.ts b/src/index.ts
+index 39959c8..6f47be1 100644
+--- a/src/index.ts
++++ b/src/index.ts
+@@ -4,3 +4,5 @@ export { match } from './match';
+ export { isMatching } from './is-matching';
+ export { Pattern, Pattern as P };
+ export { NonExhaustiveError } from './errors';
++export { isMatchTraceEvent } from './trace-contract';
++export type { MatchTraceEvent } from './trace-contract';
+diff --git a/src/trace-contract.ts b/src/trace-contract.ts
+new file mode 100644
+index 0000000..26cc8ec
+--- /dev/null
++++ b/src/trace-contract.ts
+@@ -0,0 +1,17 @@
++export interface MatchTraceEvent {
++  label: string;
++  inputType: string;
++  matchedBranch: number;
++  timestampMs: number;
++}
++
++export function isMatchTraceEvent(value: unknown): value is MatchTraceEvent {
++  if (typeof value !== 'object' || value === null) return false;
++  const obj = value as Record<string, unknown>;
++  return (
++    typeof obj.label === 'string' &&
++    typeof obj.inputType === 'string' &&
++    typeof obj.matchedBranch === 'number' &&
++    typeof obj.timestampMs === 'number'
++  );
++}

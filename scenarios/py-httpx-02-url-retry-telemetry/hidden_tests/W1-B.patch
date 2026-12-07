@@ -1,0 +1,14 @@
+diff --git a/tests/test_mcb_w1b.py b/tests/test_mcb_w1b.py
+new file mode 100644
+index 0000000..7d7a2e1
+--- /dev/null
++++ b/tests/test_mcb_w1b.py
+@@ -0,0 +1,8 @@
++from httpx._retry import RetryBudget
++
++
++def test_w1b_retry_budget_backoff():
++    b = RetryBudget(max_attempts=4, base_delay_ms=25)
++    assert b.compute_delay_ms(1) == 25
++    assert b.compute_delay_ms(2) == 50
++    assert b.compute_delay_ms(3) == 100

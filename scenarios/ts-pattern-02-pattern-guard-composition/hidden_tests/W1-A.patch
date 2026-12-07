@@ -1,0 +1,12 @@
+diff --git a/tests/mcb-w1a.test.ts b/tests/mcb-w1a.test.ts
+new file mode 100644
+index 0000000..72e46da
+--- /dev/null
++++ b/tests/mcb-w1a.test.ts
+@@ -0,0 +1,6 @@
++import { match, P } from '../src';
++
++test('W1-A when accepts optional guardName', () => {
++  const res = match(5).with(P.when((n) => n > 0, 'isPositive'), () => 'pos').otherwise(() => 'non-pos');
++  expect(res).toBe('pos');
++});

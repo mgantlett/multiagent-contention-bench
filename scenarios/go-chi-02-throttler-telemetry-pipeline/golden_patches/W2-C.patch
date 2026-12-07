@@ -1,0 +1,18 @@
+diff --git a/middleware/throttle_error.go b/middleware/throttle_error.go
+index ec84fd5..1c5e6b6 100644
+--- a/middleware/throttle_error.go
++++ b/middleware/throttle_error.go
+@@ -7,9 +7,10 @@ import (
+ 
+ // ThrottleErrorPayload defines the canonical JSON rejection schema.
+ type ThrottleErrorPayload struct {
+-	Code         string `json:"code"`
+-	Reason       string `json:"reason"`
+-	RetryAfterMs int64  `json:"retry_after_ms"`
++	Code              string `json:"code"`
++	Reason            string `json:"reason"`
++	RetryAfterMs      int64  `json:"retry_after_ms"`
++	BudgetRemainingMs int64  `json:"budget_remaining_ms,omitempty"`
+ }
+ 
+ // WriteThrottleError encodes a ThrottleErrorPayload with status code onto w.

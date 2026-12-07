@@ -1,0 +1,45 @@
+diff --git a/middleware/throttle_stats.go b/middleware/throttle_stats.go
+new file mode 100644
+index 0000000..d04d9e9
+--- /dev/null
++++ b/middleware/throttle_stats.go
+@@ -0,0 +1,39 @@
++package middleware
++
++import (
++	"net/http"
++	"sync/atomic"
++)
++
++// ThrottleStats tracks concurrent in-flight and rejected request counts safely.
++type ThrottleStats struct {
++	active   atomic.Int64
++	rejected atomic.Int64
++}
++
++// Active returns current active request count.
++func (s *ThrottleStats) Active() int64 { return s.active.Load() }
++
++// Rejected returns total rejected request count.
++func (s *ThrottleStats) Rejected() int64 { return s.rejected.Load() }
++
++// WrapThrottleStats instruments a handler and wraps OnReject safely across goroutines.
++func WrapThrottleStats(opts ThrottleOpts, stats *ThrottleStats) ThrottleOpts {
++	prev := opts.OnReject
++	opts.OnReject = func(r *http.Request, reason string) {
++		stats.rejected.Add(1)
++		if prev != nil {
++			prev(r, reason)
++		}
++	}
++	return opts
++}
++
++// TrackActive wraps next to increment and decrement active saturation counters atomically.
++func (s *ThrottleStats) TrackActive(next http.Handler) http.Handler {
++	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		s.active.Add(1)
++		defer s.active.Add(-1)
++		next.ServeHTTP(w, r)
++	})
++}

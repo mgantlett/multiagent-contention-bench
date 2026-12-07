@@ -1,0 +1,17 @@
+version = "1.0"
+
+[metadata]
+id = "ts-pattern-02-pattern-guard-composition"
+title = "Named guard metadata, P.named combinator, and PatternDescriptor JSON contract"
+language = "typescript"
+repo_url = "https://github.com/gvergnaud/ts-pattern.git"
+commit_sha = "05e20b6698228090ed3d86039db75a81eca2a673"
+approx_loc = 19437
+waves = 2
+agents_per_wave = 3
+
+[verifier]
+timeout_sec = 300
+
+[agent]
+timeout_sec = 900

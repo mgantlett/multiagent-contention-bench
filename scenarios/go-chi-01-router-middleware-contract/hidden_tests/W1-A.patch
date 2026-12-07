@@ -1,0 +1,25 @@
+diff --git a/mcb_w1a_test.go b/mcb_w1a_test.go
+new file mode 100644
+index 0000000..fa3f3d2
+--- /dev/null
++++ b/mcb_w1a_test.go
+@@ -0,0 +1,19 @@
++package chi
++
++import "testing"
++
++func TestW1AContextMeta(t *testing.T) {
++	rctx := NewRouteContext()
++	rctx.SetMeta("route_tag", "v1")
++	if v, ok := rctx.GetMeta("route_tag"); !ok || v != "v1" {
++		t.Fatalf("expected v1, got %q ok=%v", v, ok)
++	}
++	cloned := rctx.Clone()
++	rctx.Reset()
++	if _, ok := rctx.GetMeta("route_tag"); ok {
++		t.Fatal("expected Reset to clear metadata")
++	}
++	if v, ok := cloned.GetMeta("route_tag"); !ok || v != "v1" {
++		t.Fatalf("expected cloned meta preserved, got %q", v)
++	}
++}

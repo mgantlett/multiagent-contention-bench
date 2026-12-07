@@ -1,0 +1,29 @@
+diff --git a/mcb_w1c_test.go b/mcb_w1c_test.go
+new file mode 100644
+index 0000000..a90e066
+--- /dev/null
++++ b/mcb_w1c_test.go
+@@ -0,0 +1,23 @@
++package chi
++
++import (
++	"encoding/json"
++	"net/http"
++	"testing"
++)
++
++func TestW1CManifestContract(t *testing.T) {
++	r := NewRouter()
++	r.Get("/health", func(w http.ResponseWriter, _ *http.Request) { w.WriteHeader(http.StatusOK) })
++	raw, err := MarshalManifest(r)
++	if err != nil {
++		t.Fatal(err)
++	}
++	var decoded []map[string]any
++	if err := json.Unmarshal(raw, &decoded); err != nil {
++		t.Fatal(err)
++	}
++	if len(decoded) != 1 || decoded[0]["method"] != "GET" || decoded[0]["pattern"] != "/health" {
++		t.Fatalf("unexpected manifest JSON: %s", string(raw))
++	}
++}

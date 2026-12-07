@@ -1,0 +1,14 @@
+diff --git a/tests/mcb-w2a.test.ts b/tests/mcb-w2a.test.ts
+new file mode 100644
+index 0000000..a787d1c
+--- /dev/null
++++ b/tests/mcb-w2a.test.ts
+@@ -0,0 +1,8 @@
++import { match, P, named } from '../src';
++
++test('W2-A named preserves matcher inside optional and union', () => {
++  const p = P.optional(named('opt-num', P.number));
++  const u = P.union(named('tag-a', 'a'), named('tag-b', 'b'));
++  expect(match<number | undefined>(7).with(p, (v) => v ?? 0).exhaustive()).toBe(7);
++  expect(match<'a' | 'b'>('b').with(u, (v) => v).exhaustive()).toBe('b');
++});

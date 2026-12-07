@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mgantlett/multiagent-contention-bench/blob/main/submissions/SCHEMA.json",
+  "title": "ContentionSuiteScorecard",
+  "type": "object",
+  "required": ["schema_version", "suite", "model_id", "arms", "scenarios", "receipt_sha256"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "multiagent-contention-bench/v1" },
+    "suite": { "type": "string", "const": "multiagent-contention-bench" },
+    "model_id": { "type": "string", "minLength": 1 },
+    "receipt_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "arms": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "arm",
+          "scenario_count",
+          "trunk_green_rate",
+          "all_tickets_coexist_rate",
+          "silent_overwrite_count",
+          "cross_plane_drift_count",
+          "merge_chaos_tokens",
+          "merge_chaos_cost_usd",
+          "total_tokens",
+          "total_cost_usd",
+          "conflict_events",
+          "wall_clock_ms"
+        ],
+        "properties": {
+          "arm": { "type": "string" },
+          "scenario_count": { "type": "integer", "minimum": 1 },
+          "trunk_green_rate": { "type": "number", "minimum": 0, "maximum": 100 },
+          "all_tickets_coexist_rate": { "type": "number", "minimum": 0, "maximum": 100 },
+          "silent_overwrite_count": { "type": "integer", "minimum": 0 },
+          "cross_plane_drift_count": { "type": "integer", "minimum": 0 },
+          "merge_chaos_tokens": { "type": "integer", "minimum": 0 },
+          "merge_chaos_cost_usd": { "type": "number", "minimum": 0 },
+          "total_tokens": { "type": "integer", "minimum": 0 },
+          "total_cost_usd": { "type": "number", "minimum": 0 },
+          "conflict_events": { "type": "integer", "minimum": 0 },
+          "wall_clock_ms": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "scenarios": {
+      "type": "array",
+      "minItems": 1
+    }
+  }
+}
