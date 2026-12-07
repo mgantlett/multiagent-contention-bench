@@ -11,7 +11,7 @@ Instead of scoring isolated single-ticket containers, every scenario runs **Wave
   - **TypeScript (`gvergnaud/ts-pattern`)**: `ts-pattern-01-matcher-trace-contract`, `ts-pattern-02-pattern-guard-composition`
   - **Python (`encode/httpx`)**: `py-httpx-01-client-policy-contract`, `py-httpx-02-url-retry-telemetry`
 - **3 Controlled Experimental Arms** (holding `(Model + CLI)` fixed within each sweep):
-  1. `naive_shared`: shared working copy with `CLAUDE.md` coordination rules (serialized checkout).
+  1. `naive_shared`: shared working copy with `CLAUDE.md` coordination rules, executing 1 agent at a time (serialized) to avoid `.git/index.lock` collisions.
   2. `worktree_control`: unmanaged isolated Git branches merged back without pre-merge AST/build verification or 2PC sync.
   3. `nomos_substrate`: isolated worktrees with deterministic pre-merge build/test gate, targeted reconcile feedback, and 2PC fast-forward sync onto `main`.
 - **100% Vendor-Neutral Black-Box Grading**: hidden ticket test suites live in `scenarios/*/hidden_tests/`, completely outside agent workspaces, plus Git first-parent trunk checks (`trunk_green_rate`, `all_tickets_coexist_rate`, `silent_overwrite_count`, `cross_plane_drift_count`, `merge_chaos_tokens`, `total_tokens`, `total_cost_usd`, `wall_clock_ms`). Zero harness-specific files or conventions are required to pass.
@@ -39,6 +39,7 @@ Instead of scoring isolated single-ticket containers, every scenario runs **Wave
 1. **Unmanaged worktrees (`worktree_control`) are the single worst multi-agent coexistence failure mode across all three models:** While individual Wave-1/Wave-2 tickets pass **88.0% (95/108)** of their isolated checkpoints, post-wave blind merges destroy **25 tickets (`-23.1pp`)**, dropping final coexistence to **64.8% (70/108)** with **25 silent overwrites**.
 2. **`nomos_substrate` cuts silent overwrites by 68.0% (`25 -> 8`) and keeps trunk 100.00% green across all 18 scenario runs:** Final coexistence rises to **83.3% (90/108, +18.5pp over `worktree_control`)**, including **0% checkpoint-to-final regression** on `claude-sonnet-5-5` (`32/36 -> 32/36`) and **+27.8pp final ticket coexistence** (`80.6%` vs `52.8%`) on local 2-bit `Qwen4-35B-A3B`.
 3. **Harness token efficiency dominates cloud API cost (`~9.7x` spread):** `Claude Code 2.1.332` (`claude-sonnet-5-5`) completed all 18 runs (`36` trajectories per arm) in **9.10M total tokens (`$3.89` billed)**, whereas `Gemini CLI 0.71.1` (`gemini-4-neon`) consumed **87.90M total tokens (`$68.94` Standard Tier estimate)** due to `101-161`-turn reasoning loops, and local `Qwen4-35B-A3B` served **2,426 serialized requests** on a single 16 GB RTX 4080 (`-np 1`) for **`$0.00`**.
+4. **The speed-vs-safety trilemma (`naive_shared` = 1 agent at a time):** `naive_shared` trades away parallelism completely by executing tickets sequentially on one checkout. On `gemini-4-neon`, that bought `35/36` coexistence only by taking `10,629.2s` (~3 hours, `+48.8%` slower than parallel `nomos_substrate`), while still breaking trunk (`92.86%`, `0/6` on `go-chi-01`) on local `Qwen4-35B-A3B`.
 
 ## Running with Harbor
 
